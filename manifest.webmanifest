@@ -1,0 +1,22 @@
+{
+  "name": "حاسبات البناء والتشطيب (حاسبة المقاول)",
+  "short_name": "حاسبة المقاول",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1f33",
+  "theme_color": "#0f1f33",
+  "icons": [
+    {
+      "src": "assets/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
