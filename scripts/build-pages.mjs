@@ -7,14 +7,31 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const { CATEGORIES, CALCULATORS, SITE_CONFIG } = require(path.join(ROOT, 'js', 'calculators-data.js'));
+const { CATEGORIES, CALCULATORS_INDEX, SITE_CONFIG } = require(path.join(ROOT, 'js', 'calculators-data.js'));
 const { PROFILES, PROFILE_ORDER } = require(path.join(ROOT, 'js', 'profiles-data.js'));
 
 const TODAY = '2026-12-20';
 const BASE = SITE_CONFIG.baseUrl;
 
+// Load all 16 independent calculator modules from js/calculators/<id>.js
+const MODULES = CALCULATORS_INDEX.map(entry => {
+  const modPath = path.join(ROOT, 'js', 'calculators', `${entry.id}.js`);
+  if (!fs.existsSync(modPath)) {
+    throw new Error(`Missing standalone calculator module: ${modPath}`);
+  }
+  const mod = require(modPath);
+  if (mod.id !== entry.id) {
+    throw new Error(`Module ID mismatch in ${modPath}: expected ${entry.id}, got ${mod.id}`);
+  }
+  return mod;
+});
+
 function esc(s) {
   return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+function renderAntiFoucThemeScript() {
+  return `<script>(function(){try{var t=localStorage.getItem('ccp_theme_v1');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>`;
 }
 
 function renderProfileBar() {
@@ -31,7 +48,30 @@ function renderProfileBar() {
   </div>`;
 }
 
-function renderHeader(prefix, activePage) {
+function renderHeaderDropdown(prefix, activeCalcId) {
+  const groupsHtml = CATEGORIES.map(cat => {
+    const items = MODULES.filter(m => m.category === cat.id);
+    const links = items.map(m =>
+      `<li><a href="${prefix}calculators/${m.id}.html" class="${m.id === activeCalcId ? 'active' : ''}"><span>${m.icon}</span><span>${m.order}. ${esc(m.shortTitle)}</span></a></li>`
+    ).join('');
+    return `<div class="nav-dd-group"><h5>${cat.icon} ${esc(cat.name)}</h5><ul>${links}</ul></div>`;
+  }).join('');
+
+  return `
+  <div class="nav-dropdown" id="headerCalcDropdown">
+    <button type="button" class="nav-dropdown-btn" id="headerCalcDropdownBtn" aria-expanded="false" aria-haspopup="true">
+      ☰ جميع الحاسبات (16) ▾
+    </button>
+    <div class="nav-dropdown-panel" role="menu" aria-label="القائمة الشاملة للحاسبات المستقلة">
+      <div class="nav-dd-grid">${groupsHtml}</div>
+    </div>
+  </div>`;
+}
+
+function renderHeader(prefix, activePage, activeCalcId = '') {
+  const visualModeAttr = activeCalcId
+    ? `data-visual-mode="${esc((MODULES.find(m => m.id === activeCalcId) || {}).visualMode || 'land')}"`
+    : '';
   return `
 <a class="skip-link" href="#mainContent">الانتقال إلى المحتوى الرئيسي</a>
 <header class="site-header no-print">
@@ -40,23 +80,31 @@ function renderHeader(prefix, activePage) {
       <img class="brand-icon" src="${prefix}assets/icon.svg" alt="شعار حاسبة المقاول" width="42" height="42">
       <div class="brand-text">
         <span class="brand-title">${esc(SITE_CONFIG.name)}</span>
-        <span class="brand-sub">16 حاسبة هندسية • مصر / السعودية / عام • طباعة PDF</span>
+        <span class="brand-sub">16 حاسبة مستقلة • كاميرا وتقييم • مصر/السعودية/عام</span>
       </div>
     </a>
 
     <nav aria-label="التنقل الرئيسي">
       <ul class="nav-links" id="navLinks">
-        <li><a href="${prefix}index.html#catalog" class="${activePage === 'home' ? 'active' : ''}">الحاسبات (16)</a></li>
+        <li>${renderHeaderDropdown(prefix, activeCalcId)}</li>
+        <li><a href="${prefix}index.html#catalog" class="${activePage === 'home' ? 'active' : ''}">الدليل</a></li>
         <li><a href="${prefix}index.html#sites">مواقعنا</a></li>
-        <li><a href="${prefix}index.html#apps">تطبيقاتنا</a></li>
-        <li><a href="${prefix}index.html#faq">الأسئلة الشائعة</a></li>
         <li><a href="${prefix}privacy.html" class="${activePage === 'privacy' ? 'active' : ''}">الخصوصية</a></li>
       </ul>
     </nav>
 
     <div class="header-actions">
+      <button type="button" class="header-visual-btn" data-open-visual="camera" ${visualModeAttr} aria-label="فتح الكاميرا للتصوير المباشر" title="فتح الكاميرا للتصوير المباشر">
+        📷 <span>الكاميرا</span>
+      </button>
+      <button type="button" class="header-visual-btn" data-open-visual="upload" ${visualModeAttr} aria-label="رفع صورة أو فيديو" title="رفع صورة أو فيديو">
+        🖼️ <span>صورة</span>
+      </button>
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="تبديل الوضع الليلي والنهاري">
+        🌙 <span>ليلي</span>
+      </button>
       <button type="button" class="cart-toggle-btn" data-open-cart aria-label="فتح سلة المقايسة">
-        <span>سلة المقايسة</span>
+        <span>السلة</span>
         <span class="cart-badge" id="headerCartCount">0</span>
       </button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
@@ -78,11 +126,11 @@ function renderFooter(prefix) {
           <img src="${prefix}assets/icon.svg" alt="شعار حاسبة المقاول" width="42" height="42">
           <div>
             <strong>${esc(SITE_CONFIG.name)}</strong>
-            <span>16 حاسبة هندسية • يعمل 100% داخل متصفحك</span>
+            <span>16 حاسبة هندسية مستقلة • الإصدار ${SITE_CONFIG.version}</span>
           </div>
         </div>
         <p class="footer-about">
-          منصة عربية شاملة لحساب المساحات والكميات وتقدير تكاليف البناء والتشطيب والمقايسات المبدئية، مع تبديل سريع للعملة واللهجة (مصر: ريف/محافظات/بندر/قاهرة، السعودية، عام)، ومقارنة 3 سيناريوهات، وحفظ محلي وسلة مقايسة قابلة للطباعة PDF ومشاركة واتساب.
+          منصة عربية شاملة تضم 16 حاسبة مستقلة تماماً لحساب المساحات والكميات وتقدير تكاليف البناء والتشطيب والمقايسات، مع وحدة معاينة بصرية (كاميرا / صور / فيديو)، وضع ليلي ونهاري، تبديل المناطق والعملات، وسلة مقايسة PDF وواتساب.
         </p>
       </div>
 
@@ -113,7 +161,7 @@ function renderFooter(prefix) {
 
     <div class="footer-bottom">
       <div class="footer-signature">${esc(SITE_CONFIG.author)}</div>
-      <div>© 2026 جميع الحقوق محفوظة — جميع الأرقام تقديرية واسترشادية فقط ولا تغني عن المخططات الهندسية والتراخيص.</div>
+      <div>© 2026 جميع الحقوق محفوظة — جميع الأرقام والتقييمات البصرية تقديرية واسترشادية فقط ولا تغني عن المخططات الهندسية والتراخيص.</div>
     </div>
   </div>
 </footer>`;
@@ -133,7 +181,7 @@ function renderAdSlot(pos, label) {
 function renderDisclaimer() {
   return `
 <div class="disclaimer-banner" role="note">
-  <strong>⚠️ إخلاء مسؤولية هندسي ومالي:</strong> جميع النتائج والكميات والأسعار المعروضة في هذا الموقع هي <strong>أرقام تقديرية واسترشادية فقط</strong> لأغراض التخطيط المبدئي وإعداد المقايسات الأولية، وتختلف فعلياً حسب طبيعة التربة والمنطقة وجودة الخامات وتقلبات السوق. <strong>ولا تغني بأي حال عن المخططات الهندسية المعتمدة، أو تقارير التربة، أو الإشراف الهندسي، أو التراخيص الرسمية.</strong>
+  <strong>⚠️ إخلاء مسؤولية هندسي ومالي:</strong> جميع النتائج والكميات والأسعار والتقييمات البصرية المعروضة في هذا الموقع هي <strong>أرقام تقديرية واسترشادية فقط</strong> لأغراض التخطيط المبدئي وإعداد المقايسات الأولية، وتختلف فعلياً حسب طبيعة التربة والمنطقة وجودة الخامات وتقلبات السوق. <strong>ولا تغني بأي حال عن المخططات الهندسية المعتمدة، أو تقارير التربة، أو الإشراف الهندسي، أو التراخيص الرسمية.</strong>
 </div>`;
 }
 
@@ -160,6 +208,7 @@ function renderHead({ title, desc, canonical, prefix, schemaJson }) {
   <meta name="theme-color" content="#0f1f33">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${canonical}">
+  ${renderAntiFoucThemeScript()}
 
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/icon.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="${prefix}assets/icon-512x512.png">
@@ -183,6 +232,7 @@ function renderHead({ title, desc, canonical, prefix, schemaJson }) {
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="${prefix}css/styles.css">
+  <link rel="stylesheet" href="${prefix}visual-inspector/visual-inspector.css">
   <link rel="stylesheet" href="${prefix}css/print.css">
   <script type="application/ld+json">${JSON.stringify(schemaJson)}</script>
 </head>`;
@@ -191,12 +241,12 @@ function renderHead({ title, desc, canonical, prefix, schemaJson }) {
 /* ===================== توليد index.html ===================== */
 function buildHome() {
   const homeFaqs = [
-    { q: 'هل استخدام حاسبات البناء والتشطيب (حاسبة المقاول) مجاني تماماً؟', a: 'نعم، جميع الحاسبات الـ 16 مجانية بالكامل وتعمل بدون تسجيل دخول أو اشتراك. يمكنك تعديل الأسعار ومقارنة 3 سيناريوهات وإضافة البنود لسلة المقايسة وطباعتها PDF مجاناً.' },
-    { q: 'هل تُرسل بياناتي أو مقايساتي إلى أي سيرفر؟', a: 'لا مطلقاً. يعمل الموقع 100% داخل متصفحك (Client-Side) ويُحفظ اختيار المنطقة والأسعار المعدّلة وسلة المقايسة محلياً في جهازك عبر LocalStorage فقط.' },
-    { q: 'كيف أبدّل العملة والمصطلحات بين مصر والسعودية والعام؟', a: 'في أعلى كل صفحة يوجد شريط ثابت يضم 6 خيارات: مصر (ريف / محافظات / بندر / القاهرة الكبرى)، السعودية (ر.س)، وعام/دولي ($). تتغير العملة والمصطلحات والأسعار الافتراضية فوراً.' },
-    { q: 'هل يمكنني تعديل أسعار الخامات والمصنعية يدوياً حسب السوق عندي؟', a: 'نعم! داخل كل حاسبة يوجد قسم «تعديل أسعار الخامات والوحدات يدوياً» يُحفظ تلقائياً في متصفحك لكل منطقة على حدة مع زر لاستعادة الأسعار الافتراضية.' },
-    { q: 'كيف أُنشئ مقايسة شاملة لعدة بنود وأطبعها PDF أو أرسلها واتساب؟', a: 'افتح أي حاسبة واضغط «أضف إلى سلة المقايسة». بعدها افتح السلة من الأعلى أو الزر العائم، أضف اسم المشروع والعميل واضغط «طباعة / حفظ PDF» أو «مشاركة واتساب».' },
-    { q: 'هل الأرقام الناتجة معتمدة هندسياً للبدء في البناء مباشرة؟', a: 'جميع الأرقام تقديرية واسترشادية للتخطيط المبدئي وتقدير الميزانية فقط، ولا تغني أبداً عن المخططات الهندسية المعتمدة وفحوصات التربة والتراخيص الرسمية.' }
+    { q: 'هل كل حاسبة من الـ 16 مستقلة فعلياً؟', a: 'نعم 100%. لكل حاسبة ملف JavaScript مستقل تماماً داخل js/calculators/ وصفحة HTML مستقلة، بمدخلاتها ومعادلاتها ومخرجاتها الخاصة.' },
+    { q: 'كيف تعمل وحدة المعاينة البصرية (الكاميرا / الصور / الفيديو)؟', a: 'تعمل محلياً داخل متصفحك فقط دون رفع أي ملف لأي خادم. تتيح لك التصوير المباشر أو رفع صورة/فيديو ومعايرة القياس بنقطتين، مع زر «تأكيد الأبعاد يدوياً» لإدخال الطول والعرض فوراً.' },
+    { q: 'ما فائدة زر «إفراغ الحقول» مقابل «ملء تلقائي»؟', a: '«إفراغ الحقول» يصفّر جميع المدخلات والنتائج ولا يعيد أرقاماً افتراضية تلقائياً أثناء الكتابة، بينما «ملء تلقائي» يضع مثالاً عملياً جاهزاً للشرح بضغطة واحدة.' },
+    { q: 'هل تُرسل بياناتي أو مقايساتي إلى أي سيرفر؟', a: 'لا مطلقاً. يعمل الموقع 100% داخل متصفحك (Client-Side) ويُحفظ اختيار المنطقة والوضع الليلي/النهاري والأسعار وسلة المقايسة في LocalStorage فقط.' },
+    { q: 'كيف أبدّل العملة والمصطلحات بين مصر والسعودية والعام؟', a: 'في أعلى كل صفحة شريط يضم 6 خيارات: مصر (ريف / محافظات / بندر / القاهرة الكبرى)، السعودية (ر.س)، وعام ($). تتغير العملة والمصطلحات والأسعار فوراً.' },
+    { q: 'هل تبقى ورقة الطباعة PDF بيضاء ونظيفة حتى في الوضع الليلي؟', a: 'نعم! تنسيق @media print يجبر ورقة A4 على الخلفية البيضاء والنص الداكن النظيف بدون إعلانات أو قوائم حتى أثناء تفعيل الوضع الليلي.' }
   ];
 
   const schema = {
@@ -207,7 +257,7 @@ function buildHome() {
         name: SITE_CONFIG.name,
         url: BASE,
         inLanguage: 'ar',
-        description: 'منصة عربية مجانية تضم 16 حاسبة هندسية للبناء والتشطيب والمقايسات مع تبديل العملة واللهجة ومقارنة 3 سيناريوهات وطباعة PDF.'
+        description: 'منصة عربية مجانية تضم 16 حاسبة هندسية مستقلة تماماً للبناء والتشطيب مع معاينة بصرية بالكاميرا ووضع ليلي/نهاري وطباعة PDF.'
       },
       {
         '@type': 'Organization',
@@ -219,9 +269,9 @@ function buildHome() {
       },
       {
         '@type': 'ItemList',
-        name: 'قائمة حاسبات البناء والتشطيب',
-        numberOfItems: CALCULATORS.length,
-        itemListElement: CALCULATORS.map((c, idx) => ({
+        name: 'قائمة حاسبات البناء والتشطيب المستقلة (16)',
+        numberOfItems: MODULES.length,
+        itemListElement: MODULES.map((c, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
           name: c.title,
@@ -239,24 +289,24 @@ function buildHome() {
     ]
   };
 
-  const tabsHtml = `<button type="button" class="cat-tab active" data-cat-tab="all">جميع الحاسبات (${CALCULATORS.length})</button>` +
+  const tabsHtml = `<button type="button" class="cat-tab active" data-cat-tab="all">جميع الحاسبات (${MODULES.length})</button>` +
     CATEGORIES.map(c => {
-      const cnt = CALCULATORS.filter(x => x.category === c.id).length;
+      const cnt = MODULES.filter(x => x.category === c.id).length;
       return `<button type="button" class="cat-tab" data-cat-tab="${c.id}">${esc(c.icon)} ${esc(c.name)} (${cnt})</button>`;
     }).join('');
 
   const catalogHtml = CATEGORIES.map(cat => {
-    const items = CALCULATORS.filter(x => x.category === cat.id);
+    const items = MODULES.filter(x => x.category === cat.id);
     const cards = items.map(c => `
-      <a class="calc-card" href="calculators/${c.id}.html" data-search="${esc(c.title + ' ' + c.shortTitle + ' ' + c.summary + ' ' + c.keywords + ' ' + cat.name)}">
+      <a class="calc-card" href="calculators/${c.id}.html" data-search="${esc(c.title + ' ' + c.shortTitle + ' ' + c.summary + ' ' + c.keywords + ' ' + cat.name + ' ' + c.badge)}">
         <div class="calc-card-top">
           <div class="calc-icon" aria-hidden="true">${c.icon}</div>
-          <span class="calc-badge">${esc(c.badge)}</span>
+          <span class="calc-badge">#${c.order} • ${esc(c.badge)}</span>
         </div>
         <h4>${esc(c.shortTitle)}</h4>
         <p>${esc(c.summary)}</p>
         <div class="calc-card-foot">
-          <span>افتح الحاسبة الآن</span>
+          <span>افتح الحاسبة المستقلة</span>
           <span aria-hidden="true">←</span>
         </div>
       </a>`).join('');
@@ -293,8 +343,8 @@ function buildHome() {
     </article>`).join('');
 
   const html = `${renderHead({
-    title: 'حاسبات البناء والتشطيب (حاسبة المقاول) — 16 حاسبة هندسية مجانية',
-    desc: 'احسب المساحات والخرسانة والحديد والأسمنت والطوب والمحارة والسيراميك والدهانات والجبس بورد والسبوتات والكهرباء والسباكة والواجهات والمصاعد بأسعار مصر والسعودية وعام.',
+    title: 'حاسبات البناء والتشطيب (حاسبة المقاول) — 16 حاسبة هندسية مستقلة',
+    desc: 'منصة عربية مجانية تضم 16 حاسبة مستقلة للبناء والتشطيب (أرض، شقة، حفر، خرسانة، حديد، طوب، محارة، سيراميك، رخام، دهان، جبس، كهرباء، سباكة، واجهة، مصعد، إضاءة وتكييف، عزل، بناء شامل) مع معاينة بصرية ووضع ليلي.',
     canonical: BASE,
     prefix: '',
     schemaJson: schema
@@ -304,42 +354,62 @@ ${renderHeader('', 'home')}
 <main id="mainContent">
   <section class="hero">
     <div class="container hero-inner">
-      <div class="hero-badge">يعمل 100% داخل متصفحك • حفظ محلي • بدون سيرفر أو تسجيل</div>
+      <div class="hero-badge">الإصدار ${SITE_CONFIG.version} • 16 حاسبة مستقلة 100% • معاينة بصرية • وضع ليلي/نهاري</div>
       <h1>حاسبات البناء والتشطيب <span>(حاسبة المقاول)</span></h1>
       <p class="hero-subtitle">
-        منصة هندسية عربية تضم <strong>16 حاسبة شاملة عبر 4 أقسام</strong> لحساب الكميات والتكاليف بدقة مرنة حسب <strong>مصر (ريف/محافظات/بندر/قاهرة) والسعودية وعام</strong> مع تعديل الأسعار يدوياً ومقارنة 3 سيناريوهات وسلة مقايسة PDF وواتساب.
+        لكل بند <strong>ملفه المستقل ومدخلاته ومعادلاته ونتائجه الخاصة</strong> — مع وحدة معاينة بصرية بالكاميرا والصور والفيديو، تخصيص عميق لأسعار <strong>مصر والسعودية وعام</strong>، فصل المواد والمصنعية، وطباعة A4 PDF نظيفة.
       </p>
 
       <div class="hero-search-wrap">
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">🔍</span>
-          <input type="search" id="calcSearch" placeholder="ابحث فوراً عن أي حاسبة (مثال: خرسانة، سيراميك، قيراط، محارة، مصاعد، كهرباء)..." aria-label="البحث عن حاسبة">
+          <input type="search" id="calcSearch" placeholder="ابحث فوراً (أرض، شقة، خرسانة، حديد، طوب، محارة، سيراميك، رخام، دهان، جبس، كهرباء، سباكة، مصعد، عزل)..." aria-label="البحث عن حاسبة">
           <button type="button" class="search-clear" id="searchClear" aria-label="مسح البحث">✕</button>
         </div>
       </div>
 
       <div class="quick-tags" aria-label="بحث سريع">
-        <button type="button" class="quick-tag" data-query="قيراط">مساحة الأرض / قيراط</button>
-        <button type="button" class="quick-tag" data-query="خرسانة">خرسانة وحديد</button>
-        <button type="button" class="quick-tag" data-query="بلوك">طوب وبلوك</button>
+        <button type="button" class="quick-tag" data-query="أرض">أرض / قيراط</button>
+        <button type="button" class="quick-tag" data-query="شقة">شقة وغرفة وصالة</button>
+        <button type="button" class="quick-tag" data-query="خرسانة">خرسانة وحفر</button>
+        <button type="button" class="quick-tag" data-query="حديد">حديد وأسمنت</button>
+        <button type="button" class="quick-tag" data-query="طوب">طوب وبلوك</button>
         <button type="button" class="quick-tag" data-query="محارة">محارة ولياسة</button>
         <button type="button" class="quick-tag" data-query="سيراميك">سيراميك وبورسلان</button>
-        <button type="button" class="quick-tag" data-query="جبس">جبس بورد</button>
-        <button type="button" class="quick-tag" data-query="كهرباء">كهرباء واستهلاك</button>
-        <button type="button" class="quick-tag" data-query="مصاعد">المصاعد</button>
+        <button type="button" class="quick-tag" data-query="رخام">رخام وجرانيت</button>
+        <button type="button" class="quick-tag" data-query="دهان">دهان وجبس</button>
+        <button type="button" class="quick-tag" data-query="كهرباء">كهرباء</button>
+        <button type="button" class="quick-tag" data-query="سباكة">سباكة وخزانات</button>
+        <button type="button" class="quick-tag" data-query="واجهة">واجهات</button>
+        <button type="button" class="quick-tag" data-query="مصعد">مصاعد</button>
+        <button type="button" class="quick-tag" data-query="إضاءة">إضاءة وتكييف</button>
+        <button type="button" class="quick-tag" data-query="عزل">عزل مائي وحراري</button>
       </div>
 
       <div class="hero-stats">
-        <div class="stat-card"><div class="stat-value">16 حاسبة</div><div class="stat-label">صفحة مستقلة لكل حاسبة</div></div>
+        <div class="stat-card"><div class="stat-value">16 حاسبة</div><div class="stat-label">ملف مستقل ومعادلات خاصة</div></div>
+        <div class="stat-card"><div class="stat-value">كاميرا / صور</div><div class="stat-label">معاينة بصرية وتأكيد يدوي</div></div>
         <div class="stat-card"><div class="stat-value">6 مناطق</div><div class="stat-label">مصر (4) • السعودية • عام</div></div>
-        <div class="stat-card"><div class="stat-value">3 سيناريوهات</div><div class="stat-label">اقتصادي / متوسط / فاخر</div></div>
-        <div class="stat-card"><div class="stat-value">BOQ &amp; PDF</div><div class="stat-label">سلة مقايسة وطباعة وواتساب</div></div>
+        <div class="stat-card"><div class="stat-value">BOQ &amp; PDF</div><div class="stat-label">مواد/مصنعية • ليلي/نهاري</div></div>
       </div>
     </div>
   </section>
 
   <div class="container">
     ${renderDisclaimer()}
+
+    <section class="visual-banner no-print" aria-label="وحدة المعاينة البصرية والتقييم الذكي">
+      <div>
+        <h3>📷 وحدة المعاينة البصرية والتقييم الذكي (أرض • واجهة • شقة • كهرباء)</h3>
+        <p>صوّر مباشرة بالكاميرا أو ارفع صورة أو فيديو للمعايرة وحساب الأبعاد الأولية، أو أدخل الطول والعرض يدوياً، مع تصدير فوري لسلة المقايسة وPDF وواتساب. <strong>(تقييم استرشادي أولي — محلي 100% على جهازك)</strong></p>
+      </div>
+      <div class="visual-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-visual="camera">📷 فتح الكاميرا للتصوير المباشر</button>
+        <button type="button" class="btn btn-teal btn-sm" data-open-visual="upload">🖼️ رفع صورة / فيديو</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-visual="manual">✍️ تأكيد الأبعاد يدوياً</button>
+      </div>
+    </section>
+
     ${renderAdSlot('home-top', 'مساحة إعلانية علوية نظيفة (Google AdSense)')}
   </div>
 
@@ -347,14 +417,17 @@ ${renderHeader('', 'home')}
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="section-kicker">دليل الحاسبات الهندسية</span>
-          <h2 class="section-title">جميع حاسبات البناء والتشطيب (16 حاسبة)</h2>
-          <p class="section-desc">اختر القسم أو ابحث مباشرة، ثم عدّل الأسعار ونسبة الهالك وأضف النتيجة إلى سلة المقايسة.</p>
+          <span class="section-kicker">دليل الحاسبات المستقلة</span>
+          <h2 class="section-title">جميع حاسبات البناء والتشطيب (16 حاسبة مستقلة)</h2>
+          <p class="section-desc">كل بطاقة تفتح صفحة مستقلة بملفها ومعادلاتها وشريط الأزرار الموحد (إفراغ / ملء تلقائي / احسب / إضافة للمقايسة / إعادة ضبط / كاميرا).</p>
         </div>
       </div>
-      <div class="cat-tabs" role="tablist" aria-label="تصفية الأقسام">${tabsHtml}</div>
+      <div class="search-status-row">
+        <div class="cat-tabs" role="tablist" aria-label="تصفية الأقسام">${tabsHtml}</div>
+        <span class="search-count-pill" id="searchResultCount">جميع الحاسبات المتاحة: 16</span>
+      </div>
       ${catalogHtml}
-      <div class="empty-search" id="emptySearch">لم يتم العثور على حاسبة مطابقة لبحثك. جرّب كلمة أخرى مثل «خرسانة» أو «دهان» أو «أرض».</div>
+      <div class="empty-search" id="emptySearch">لم يتم العثور على حاسبة مطابقة لبحثك. جرّب كلمات مثل «أرض»، «خرسانة»، «رخام»، «عزل»، أو «كهرباء».</div>
     </div>
   </section>
 
@@ -362,30 +435,30 @@ ${renderHeader('', 'home')}
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="section-kicker">مزايا عملية للمالك والمقاول</span>
+          <span class="section-kicker">تطوير شامل v2.0.0</span>
           <h2 class="section-title">لماذا حاسبة المقاول؟</h2>
         </div>
       </div>
       <div class="features-strip">
         <div class="feature-box">
-          <div class="feature-box-icon">🌍</div>
-          <h3>عملة ولهجة حسب بلدك</h3>
-          <p>تبديل فوري بين مصر (ريف/محافظات/بندر/قاهرة) والسعودية وعام بمصطلحات السوق الفعلية (محارة/لياسة، زلط/بحص، نقاشة/بوية).</p>
+          <div class="feature-box-icon">🧩</div>
+          <h3>استقلالية تامة (16 ملفاً)</h3>
+          <p>كل بند له ملف JS مستقل ومدخلاته ومعادلاته ونتائجه الخاصة — لا يوجد قالب مكرر أو إعادة توجيه لحاسبة واحدة.</p>
         </div>
         <div class="feature-box">
-          <div class="feature-box-icon">✏️</div>
-          <h3>تعديل الأسعار يدوياً</h3>
-          <p>عدّل سعر كل خامة ومصنعية حسب تسعيرة منطقتك مع حفظ تلقائي في جهازك وإمكانية استعادة السعر الافتراضي بضغطة.</p>
+          <div class="feature-box-icon">📷</div>
+          <h3>معاينة بصرية ومعايرة</h3>
+          <p>كاميرا مباشرة ورفع صور/فيديو ومعايرة بنقطتين وزر «تأكيد الأبعاد يدوياً» ضمن مجلد مستقل جاهز للنقل لأندرويد.</p>
         </div>
         <div class="feature-box">
-          <div class="feature-box-icon">📊</div>
-          <h3>3 سيناريوهات + هالك</h3>
-          <p>قارن بين الاقتصادي والمتوسط والفاخر جنباً إلى جنب، مع شريط احتياطي وهالك من 0% إلى 30% لتجنب العجز في الموقع.</p>
+          <div class="feature-box-icon">🌓</div>
+          <h3>وضع ليلي/نهاري + مناطق</h3>
+          <p>تبديل محفوظ تلقائياً مع 6 ملفات تسعير (مصر ريف/محافظات/بندر/القاهرة، السعودية، عام) وتعديل يدوي للأسعار.</p>
         </div>
         <div class="feature-box">
           <div class="feature-box-icon">🖨️</div>
-          <h3>سلة مقايسة PDF وواتساب</h3>
-          <p>اجمع عدة بنود (عظم + تشطيب + أنظمة) في مقايسة واحدة واطبعها A4 نظيف بدون إعلانات أو شاركها عبر واتساب.</p>
+          <h3>مواد/مصنعية + A4 PDF</h3>
+          <p>فصل واضح بين المواد والمصنعية في التكلفة الشاملة، وسلة مقايسة تطبع ورقة A4 بيضاء نظيفة حتى في الوضع الليلي.</p>
         </div>
       </div>
     </div>
@@ -401,7 +474,7 @@ ${renderHeader('', 'home')}
         <div>
           <span class="section-kicker">شبكة مواقعنا الرسمية</span>
           <h2 class="section-title">مواقع شقيقة تكمل احتياجك</h2>
-          <p class="section-desc">روابط مباشرة لبوابة أبو الخير للتقنية وخدمات نقل العفش وصانع العقود والنماذج الرسمية (بما فيها عقد المقاولة والتشطيب).</p>
+          <p class="section-desc">روابط مباشرة لبوابة أبو الخير للتقنية وخدمات نقل العفش وصانع العقود والنماذج الرسمية.</p>
         </div>
       </div>
       <div class="sister-grid">${sisterHtml}</div>
@@ -445,6 +518,7 @@ ${renderFooter('')}
 <script src="js/profiles-data.js" defer></script>
 <script src="js/calculators-data.js" defer></script>
 <script src="js/boq-cart.js" defer></script>
+<script src="visual-inspector/visual-inspector.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>`;
@@ -452,13 +526,12 @@ ${renderFooter('')}
   fs.writeFileSync(path.join(ROOT, 'index.html'), html, 'utf8');
 }
 
-/* ===================== توليد صفحات الحاسبات الـ 16 ===================== */
+/* ===================== توليد صفحات الحاسبات المستقلة الـ 16 ===================== */
 function renderFieldControl(f) {
-  const full = f.type === 'select' && f.options.length > 4 ? '' : '';
   if (f.type === 'select') {
     const opts = f.options.map(o => `<option value="${esc(o.value)}" ${String(o.value) === String(f.default) ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
     return `
-      <div class="field ${full}" id="wrap_${f.key}">
+      <div class="field" id="wrap_${f.key}">
         <label for="inp_${f.key}">${esc(f.label)}</label>
         <select id="inp_${f.key}">${opts}</select>
         ${f.hint ? `<span class="hint">${esc(f.hint)}</span>` : ''}
@@ -467,15 +540,39 @@ function renderFieldControl(f) {
   return `
     <div class="field" id="wrap_${f.key}">
       <label for="inp_${f.key}">${esc(f.label)}</label>
-      <input type="number" id="inp_${f.key}" value="${f.default}" min="${f.min != null ? f.min : 0}" ${f.max != null ? `max="${f.max}"` : ''} step="${f.step != null ? f.step : 'any'}">
+      <input type="number" id="inp_${f.key}" value="${f.default}" placeholder="0" min="${f.min != null ? f.min : 0}" ${f.max != null ? `max="${f.max}"` : ''} step="${f.step != null ? f.step : 'any'}">
       ${f.hint ? `<span class="hint">${esc(f.hint)}</span>` : ''}
     </div>`;
 }
 
-function buildCalculatorPage(calc) {
+function renderQuickJumpBar(calc, index) {
+  const prev = MODULES[(index - 1 + MODULES.length) % MODULES.length];
+  const next = MODULES[(index + 1) % MODULES.length];
+  const optGroups = CATEGORIES.map(cat => {
+    const items = MODULES.filter(m => m.category === cat.id);
+    const opts = items.map(m =>
+      `<option value="${m.id}.html" ${m.id === calc.id ? 'selected' : ''}>${m.order}. ${esc(m.shortTitle)}</option>`
+    ).join('');
+    return `<optgroup label="${esc(cat.icon + ' ' + cat.name)}">${opts}</optgroup>`;
+  }).join('');
+
+  return `
+  <div class="calc-jump-bar no-print" role="navigation" aria-label="التنقل السريع بين الحاسبات المستقلة">
+    <div class="calc-jump-left">
+      <label for="calcQuickJump">📂 الانتقال المباشر بين الحاسبات (16):</label>
+      <select id="calcQuickJump" class="calc-jump-select">${optGroups}</select>
+    </div>
+    <div class="calc-jump-nav">
+      <a class="btn btn-secondary btn-sm" href="${prev.id}.html" title="${esc(prev.shortTitle)}">→ السابقة</a>
+      <a class="btn btn-secondary btn-sm" href="${next.id}.html" title="${esc(next.shortTitle)}">التالية ←</a>
+    </div>
+  </div>`;
+}
+
+function buildCalculatorPage(calc, index) {
   const cat = CATEGORIES.find(c => c.id === calc.category);
   const canonical = `${BASE}calculators/${calc.id}.html`;
-  const related = CALCULATORS.filter(c => c.id !== calc.id).sort((a, b) => (a.category === calc.category ? -1 : 1) - (b.category === calc.category ? -1 : 1)).slice(0, 4);
+  const related = MODULES.filter(c => c.id !== calc.id).sort((a, b) => (a.category === calc.category ? -1 : 1) - (b.category === calc.category ? -1 : 1)).slice(0, 4);
 
   const schema = {
     '@context': 'https://schema.org',
@@ -516,7 +613,7 @@ function buildCalculatorPage(calc) {
     <a class="calc-card" href="${r.id}.html">
       <div class="calc-card-top">
         <div class="calc-icon" aria-hidden="true">${r.icon}</div>
-        <span class="calc-badge">${esc(r.badge)}</span>
+        <span class="calc-badge">#${r.order} • ${esc(r.badge)}</span>
       </div>
       <h4>${esc(r.shortTitle)}</h4>
       <div class="calc-card-foot"><span>افتح الحاسبة</span><span aria-hidden="true">←</span></div>
@@ -530,14 +627,14 @@ function buildCalculatorPage(calc) {
     schemaJson: schema
   })}
 <body>
-${renderHeader('../', 'calc')}
+${renderHeader('../', 'calc', calc.id)}
 
 <section class="calc-hero">
   <div class="container">
     <nav class="breadcrumbs no-print" aria-label="مسار التنقل">
       <a href="../index.html">الرئيسية</a><span>/</span>
       <a href="../index.html#cat-${cat.id}">${esc(cat.name)}</a><span>/</span>
-      <span>${esc(calc.shortTitle)}</span>
+      <span>حاسبة #${calc.order}: ${esc(calc.shortTitle)}</span>
     </nav>
     <div class="calc-hero-row">
       <div class="calc-hero-icon" aria-hidden="true">${calc.icon}</div>
@@ -551,16 +648,35 @@ ${renderHeader('../', 'calc')}
 
 <main id="mainContent" class="container">
   <div id="calcApp" data-calc-id="${calc.id}">
+    ${renderQuickJumpBar(calc, index)}
+
+    <!-- شريط الأزرار الموحد داخل كل حاسبة (6 أزرار مرتبة) -->
+    <div class="calc-action-bar no-print" role="toolbar" aria-label="شريط أدوات الحاسبة الموحد">
+      <button type="button" class="btn btn-danger btn-sm" id="clearFieldsBtn">🧹 إفراغ الحقول</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="autoFillBtn">✨ ملء تلقائي</button>
+      <button type="button" class="btn btn-teal btn-sm" id="calculateNowBtn">🧮 احسب الآن</button>
+      <button type="button" class="btn btn-primary btn-sm" id="addToCartBtn">➕ إضافة للمقايسة</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="resetInputsBtn">↺ إعادة ضبط</button>
+      <button type="button" class="btn btn-navy btn-sm" id="openVisualInspectorBtn" data-open-visual="open" data-visual-mode="${esc(calc.visualMode || 'land')}">📷 كاميرا/صورة</button>
+    </div>
+
+    <div class="calc-visual-bar no-print">
+      <span>📷 معاينة بصرية سريعة لهذه الحاسبة (استرشادي أولي):</span>
+      <button type="button" class="btn btn-primary btn-sm" data-open-visual="camera" data-visual-mode="${esc(calc.visualMode || 'land')}">فتح الكاميرا للتصوير المباشر</button>
+      <button type="button" class="btn btn-teal btn-sm" data-open-visual="upload" data-visual-mode="${esc(calc.visualMode || 'land')}">رفع صورة / فيديو</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-open-visual="manual" data-visual-mode="${esc(calc.visualMode || 'land')}">تأكيد الأبعاد يدوياً</button>
+    </div>
+
     ${renderDisclaimer()}
     ${renderAdSlot('calc-top', 'مساحة إعلانية أعلى الحاسبة (Google AdSense)')}
 
     <div class="calc-workspace">
-      <!-- عمود المدخلات -->
+      <!-- عمود المدخلات الخاصة بهذه الحاسبة -->
       <div>
         <section class="panel">
           <h2 class="panel-title">
-            <span>⚙️ المدخلات الهندسية</span>
-            <button type="button" class="btn btn-ghost btn-sm no-print" id="resetInputsBtn">إعادة ضبط</button>
+            <span>⚙️ المدخلات الهندسية الخاصة (${esc(calc.shortTitle)})</span>
+            <span class="calc-badge">وحدة مستقلة #${calc.order}</span>
           </h2>
           <form id="calcInputsForm" class="form-grid" onsubmit="return false;">
             ${fieldsHtml}
@@ -572,7 +688,7 @@ ${renderHeader('../', 'calc')}
               <span class="waste-value" id="wasteVal">${calc.defaultWaste || 0}%</span>
             </div>
             <input type="range" id="wasteSlider" min="0" max="30" step="1" value="${calc.defaultWaste || 0}" aria-label="نسبة الاحتياطي والهالك">
-            <div class="hint" style="font-size:0.75rem; color:var(--text-light); margin-top:4px;">يوصى بـ 5% للخرسانة والحديد، و7–10% للطوب والمحارة والسيراميك، وحتى 15% للقص المائل.</div>
+            <div class="hint" style="font-size:0.75rem; color:var(--text-light); margin-top:4px;">يوصى بـ 5% للخرسانة والحديد، و7–10% للطوب والمحارة والسيراميك والعزل، وحتى 15% للقص المائل.</div>
           </div>
 
           <details class="prices-details no-print">
@@ -595,17 +711,19 @@ ${renderHeader('../', 'calc')}
 
       <!-- عمود النتائج والمقايسة -->
       <div>
-        <section class="panel">
+        <section class="panel" id="resultsPanel">
           <div class="active-total-box">
             <div>
               <div class="active-total-label" id="activeTotalLabel">التكلفة التقديرية</div>
               <div class="active-total-value" id="activeTotalValue">—</div>
               <div class="active-total-sub" id="activeTotalSub">—</div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm no-print" id="addToCartBtn">➕ أضف إلى سلة المقايسة</button>
           </div>
 
-          <h2 class="panel-title"><span>📊 مقارنة 3 سيناريوهات (اختر ما يناسب ميزانيتك)</span></h2>
+          <!-- فصل واضح بين المواد والمصنعية -->
+          <div class="ml-split-grid" id="materialsLaborSplit" aria-label="فصل تكلفة المواد والمصنعية"></div>
+
+          <h2 class="panel-title"><span>📊 مقارنة 3 سيناريوهات (اقتصادي / متوسط / فاخر)</span></h2>
           <div class="scenarios-grid" id="scenariosGrid"></div>
 
           <h2 class="panel-title"><span>📐 الكميات والمؤشرات الرئيسية</span></h2>
@@ -627,7 +745,7 @@ ${renderHeader('../', 'calc')}
             <button type="button" class="btn btn-secondary btn-sm" id="copySingleBtn">📋 نسخ النتيجة</button>
           </div>
           <p class="print-only" style="margin-top:12px; font-size:9pt; color:#475569; border-top:1px solid #cbd5e1; padding-top:8px;">
-            جميع الأرقام تقديرية واسترشادية ولا تغني عن المخططات الهندسية والتراخيص. — محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية | ${BASE}
+            جميع الأرقام تقديرية واسترشادية ولا تغني عن المخططات الهندسية والتراخيص. — ${esc(SITE_CONFIG.author)} | ${BASE}
           </p>
         </section>
       </div>
@@ -649,7 +767,7 @@ ${renderHeader('../', 'calc')}
       <div class="section-header">
         <div>
           <span class="section-kicker">أدوات مكملة</span>
-          <h2 class="section-title">حاسبات ذات صلة</h2>
+          <h2 class="section-title">حاسبات مستقلة ذات صلة</h2>
         </div>
         <a class="btn btn-secondary btn-sm" href="../index.html#catalog">جميع الحاسبات (16) ←</a>
       </div>
@@ -662,7 +780,9 @@ ${renderFooter('../')}
 <script src="../js/profiles-data.js" defer></script>
 <script src="../js/calculators-data.js" defer></script>
 <script src="../js/engine.js" defer></script>
+<script src="../js/calculators/${calc.id}.js" defer></script>
 <script src="../js/boq-cart.js" defer></script>
+<script src="../visual-inspector/visual-inspector.js" defer></script>
 <script src="../js/calculator-page.js" defer></script>
 </body>
 </html>`;
@@ -682,7 +802,7 @@ function buildPrivacy() {
   };
   const html = `${renderHead({
     title: `سياسة الخصوصية — ${SITE_CONFIG.name}`,
-    desc: 'سياسة الخصوصية وإخلاء المسؤولية لموقع حاسبات البناء والتشطيب (حاسبة المقاول): يعمل 100% داخل متصفحك مع حفظ محلي فقط.',
+    desc: 'سياسة الخصوصية وإخلاء المسؤولية لموقع حاسبات البناء والتشطيب (حاسبة المقاول): معالجة محلية 100% للبيانات والكاميرا والصور بدون رفع لأي خادم.',
     canonical,
     prefix: '',
     schemaJson: schema
@@ -692,27 +812,30 @@ ${renderHeader('', 'privacy')}
 <main id="mainContent" class="container">
   <article class="prose-card">
     <h1 style="margin-top:0; color:var(--navy);">سياسة الخصوصية وإخلاء المسؤولية</h1>
-    <p>تاريخ آخر تحديث: ${TODAY}</p>
+    <p>تاريخ آخر تحديث: ${TODAY} — الإصدار ${SITE_CONFIG.version}</p>
 
     <h2>1. خصوصية البيانات والحفظ المحلي</h2>
     <p>يعمل موقع <strong>${esc(SITE_CONFIG.name)}</strong> بالكامل داخل متصفحك (Client-Side 100%) بدون خادم خلفي أو قواعد بيانات. لا نجمع أو نرسل أي مدخلات أو مقاسات أو أسماء مشاريع أو أسعار أو بنود سلة مقايسة إلى أي جهة خارجية.</p>
-    <p>تُحفظ تفضيلاتك (مثل المنطقة المختارة، الأسعار اليدوية المعدّلة، وسلة المقايسة) داخل ذاكرة متصفحك المحلية (<code>LocalStorage</code>) فقط لتحسين تجربتك، ويمكنك حذفها في أي وقت من داخل الموقع أو من إعدادات المتصفح.</p>
+    <p>تُحفظ تفضيلاتك (مثل المنطقة المختارة، الوضع الليلي/النهاري، الأسعار المعدّلة، وسلة المقايسة) داخل ذاكرة متصفحك المحلية (<code>LocalStorage</code>) فقط، ويمكنك حذفها في أي وقت.</p>
 
-    <h2>2. إعلانات Google AdSense والروابط الخارجية</h2>
-    <p>قد يعرض الموقع مساحات إعلانية نظيفة عبر <strong>Google AdSense</strong> (المعرّف: <code>${SITE_CONFIG.adsensePub}</code>) خارج مناطق الطباعة PDF. تستخدم جوجل وشركاؤها ملفات تعريف الارتباط لعرض إعلانات ملاءمة وفقاً لسياسة خصوصية Google.</p>
-    <p>يحتوي الموقع على روابط لمواقع شقيقة وتطبيقات تابعة لنفس المطوّر (مثل موقع أبو الخير للتقنية وموقع نقل العفش وصانع العقود والنماذج الرسمية)، ولكل منها سياسة خصوصية مستقلة.</p>
+    <h2>2. صلاحيات الكاميرا والصور والفيديو (وحدة المعاينة البصرية)</h2>
+    <p>تُستخدم صلاحية الكاميرا أو اختيار الصور والفيديو حصرياً داخل جهازك لالتقاط أو استعراض اللقطات ومعايرة القياس البصري محلياً عبر HTML5 Canvas. <strong>لا يتم رفع أو تخزين أي صورة أو فيديو على أي خادم خارجي مطلقاً.</strong></p>
 
-    <h2>3. إخلاء المسؤولية الهندسي والمالي</h2>
-    <p>جميع الحاسبات والكميات والأسعار والنتائج في هذا الموقع هي <strong>أرقام تقديرية واسترشادية فقط</strong> لأغراض التخطيط المبدئي، ولا تُعد عرض سعر ملزماً ولا تغني عن المخططات الهندسية المعتمدة أو فحوصات التربة أو الإشراف الهندسي أو التراخيص الصادرة عن الجهات المختصة.</p>
+    <h2>3. إعلانات Google AdSense والروابط الخارجية</h2>
+    <p>قد يعرض الموقع مساحات إعلانية نظيفة عبر <strong>Google AdSense</strong> (المعرّف: <code>${SITE_CONFIG.adsensePub}</code>) خارج مناطق الطباعة PDF. يحتوي الموقع أيضاً على روابط لمواقع شقيقة وتطبيقات تابعة لنفس المطوّر ولكل منها سياسة خصوصية مستقلة.</p>
 
-    <h2>4. التواصل</h2>
-    <p>للاستفسارات أو الملاحظات أو الاقتراحات: <a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a></p>
+    <h2>4. إخلاء المسؤولية الهندسي والمالي</h2>
+    <p>جميع الحاسبات والكميات والأسعار والتقييمات البصرية هي <strong>أرقام تقديرية واسترشادية أولية فقط</strong> لأغراض التخطيط المبدئي، ولا تُعد عرض سعر ملزماً ولا تغني عن المخططات الهندسية المعتمدة أو فحوصات التربة أو التراخيص الرسمية.</p>
+
+    <h2>5. التواصل</h2>
+    <p>للاستفسارات أو الملاحظات: <a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a></p>
   </article>
 </main>
 ${renderFooter('')}
 <script src="js/profiles-data.js" defer></script>
 <script src="js/calculators-data.js" defer></script>
 <script src="js/boq-cart.js" defer></script>
+<script src="visual-inspector/visual-inspector.js" defer></script>
 </body>
 </html>`;
 
@@ -723,7 +846,7 @@ ${renderFooter('')}
 function buildMetaFiles() {
   const urls = [
     { loc: BASE, priority: '1.0', changefreq: 'weekly' },
-    ...CALCULATORS.map(c => ({ loc: `${BASE}calculators/${c.id}.html`, priority: '0.9', changefreq: 'monthly' })),
+    ...MODULES.map(c => ({ loc: `${BASE}calculators/${c.id}.html`, priority: '0.9', changefreq: 'monthly' })),
     { loc: `${BASE}privacy.html`, priority: '0.4', changefreq: 'yearly' }
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${TODAY}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`;
@@ -749,34 +872,34 @@ function buildMetaFiles() {
   };
   fs.writeFileSync(path.join(ROOT, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 
-  const gitignore = `# OS & Editor\n.DS_Store\nThumbs.db\ndesktop.ini\n.vscode/\n.idea/\n*.log\n*.tmp\n\n# Node\nnode_modules/\n\n# Secrets & Signing (never commit)\n*.keystore\n*.jks\n*.pem\n*.env\n.env.*\nsigning-info.txt\n05_مهم_جداً_لا_غنى_عنه/\n`;
+  const gitignore = `# OS & Editor\n.DS_Store\nThumbs.db\ndesktop.ini\n.vscode/\n.idea/\n*.log\n*.tmp\n\n# Node\nnode_modules/\n\n# Secrets, Keys & Private Docs (NEVER commit)\n*.keystore\n*.jks\n*.pem\n*.p12\n*.key\n*.env\n.env.*\nsecrets/\nsigning-info.txt\n05_مهم_جداً_لا_غنى_عنه/\n`;
   fs.writeFileSync(path.join(ROOT, '.gitignore'), gitignore, 'utf8');
 
   const mdGroups = CATEGORIES.map(cat => {
-    const items = CALCULATORS.filter(x => x.category === cat.id);
-    return `### ${cat.icon} ${cat.name} (${items.length})\n` + items.map(c => `- [${c.shortTitle}](calculators/${c.id}.html)`).join('\n');
+    const items = MODULES.filter(x => x.category === cat.id);
+    return `### ${cat.icon} ${cat.name} (${items.length})\n` + items.map(c => `- [${c.order}. ${c.shortTitle}](calculators/${c.id}.html) — وحدة مستقلة: \`js/calculators/${c.id}.js\``).join('\n');
   }).join('\n\n');
 
-  const readme = `# ${SITE_CONFIG.name}
+  const readme = `# ${SITE_CONFIG.name} (v${SITE_CONFIG.version})
 
-موقع عربي سريع وخفيف يعمل بالكامل على جانب العميل (**Client-Side 100%**) بدون سيرفر أو تسجيل دخول، ويضم **${CALCULATORS.length} حاسبة هندسية** عبر **${CATEGORIES.length} أقسام** لتقدير الكميات والتكاليف والمقايسات المبدئية.
+موقع عربي متكامل يعمل بالكامل على جانب العميل (**Client-Side 100%**) ويضم **${MODULES.length} حاسبة هندسية مستقلة تماماً** (لكل حاسبة ملفها ومدخلاتها ومعادلاتها الخاصة)، بالإضافة إلى وحدة معاينة بصرية مستقلة (` + '`visual-inspector/`' + `) جاهزة للنقل إلى تطبيق أندرويد لاحقاً.
 
 - **الرابط المباشر (GitHub Pages):** ${BASE}
 - **مستودع GitHub:** ${SITE_CONFIG.repoUrl}
 
-## المزايا الرئيسية
-- مبدّل سريع للعملة واللهجة (مصر: ريف / محافظات / بندر / القاهرة الكبرى، السعودية ر.س، عام $).
-- تعديل يدوي لأسعار الخامات والمصنعية مع حفظ تلقائي محلي عبر \`LocalStorage\`.
-- مقارنة 3 سيناريوهات (**اقتصادي / متوسط / فاخر**) مع نسبة احتياطي/هالك (0%–30%).
-- سلة مقايسة مبدئية (**BOQ Cart**) قابلة للطباعة **PDF** نظيف (\`@media print\`) ومشاركة **واتساب** ونسخ النص.
-- صفحات مستقلة لكل حاسبة لدعم **SEO** و **FAQPage Schema** و **WebApplication Schema** ومساحات نظيفة لـ **Google AdSense** خارج الطباعة.
-- إخلاء مسؤولية واضح أن جميع الأرقام تقديرية واسترشادية ولا تغني عن المخططات الهندسية والتراخيص.
+## أبرز مزايا الإصدار v${SITE_CONFIG.version}
+- **استقلالية تامة:** 16 ملف JS مستقل داخل \`js/calculators/\` + 16 صفحة HTML مستقلة داخل \`calculators/\`.
+- **بحث عربي ذكي فوري** مع تطبيع الحروف (أ/إ/آ/ة/ى) وقائمة منسدلة شاملة في الهيدر وبداية كل حاسبة.
+- **شريط أزرار موحد (6 أزرار):** \`إفراغ الحقول | ملء تلقائي | احسب الآن | إضافة للمقايسة | إعادة ضبط | كاميرا/صورة\`.
+- **وحدة المعاينة البصرية والتقييم الذكي (\`visual-inspector/\`):** كاميرا مباشرة، رفع صور/فيديو، معايرة بنقطتين، زر **تأكيد الأبعاد يدوياً**، 4 تبويبات تقييم، تصدير PDF/واتساب/سلة المقايسة.
+- **الوضع الليلي/النهاري** محفوظ في \`LocalStorage\` مع بقاء ورقة طباعة A4 PDF بيضاء ونظيفة دائماً.
+- **تخصيص عميق للمناطق:** مصر (ريف/محافظات/بندر/القاهرة الكبرى)، السعودية، وعام — مع مقارنة 3 سيناريوهات وفصل صريح بين **المواد** و**المصنعية** في حاسبة تكلفة البناء الشاملة.
 
-## الحاسبات المنفّذة (${CALCULATORS.length} حاسبة)
+## الحاسبات المستقلة الـ 16
 
 ${mdGroups}
 
-## إعادة توليد الصفحات بعد تعديل البيانات
+## إعادة توليد الصفحات والاختبار الآلي
 \`\`\`bash
 node scripts/build-pages.mjs
 node scripts/test-engine.mjs
@@ -788,15 +911,25 @@ node scripts/test-engine.mjs
 - **صانع العقود والنماذج الرسمية:** https://abuelkher3344-del.github.io/contracts-builder-pro/
 
 ---
-**${SITE_CONFIG.author}** — ${SITE_CONFIG.email}
+**${SITE_CONFIG.author}** — جميع الأرقام والتقييمات البصرية تقديرية واسترشادية فقط.
 `;
   fs.writeFileSync(path.join(ROOT, 'README.md'), readme, 'utf8');
 }
 
-fs.mkdirSync(path.join(ROOT, 'calculators'), { recursive: true });
+// تنظيف أي ملفات حاسبات قديمة لم تعد مستخدمة
+const calcDir = path.join(ROOT, 'calculators');
+fs.mkdirSync(calcDir, { recursive: true });
+const validFiles = new Set(MODULES.map(m => `${m.id}.html`));
+for (const fname of fs.readdirSync(calcDir)) {
+  if (fname.endsWith('.html') && !validFiles.has(fname)) {
+    fs.unlinkSync(path.join(calcDir, fname));
+    console.log(`Removed obsolete calculator page: calculators/${fname}`);
+  }
+}
+
 buildHome();
-CALCULATORS.forEach(buildCalculatorPage);
+MODULES.forEach((m, idx) => buildCalculatorPage(m, idx));
 buildPrivacy();
 buildMetaFiles();
 
-console.log(`Built index.html, privacy.html, ${CALCULATORS.length} calculator pages, sitemap.xml (${CALCULATORS.length + 2} URLs), robots.txt, ads.txt, manifest.webmanifest, .nojekyll, .gitignore, README.md`);
+console.log(`Built v${SITE_CONFIG.version}: index.html + ${MODULES.length} independent calculators + privacy.html + sitemap.xml + meta files.`);

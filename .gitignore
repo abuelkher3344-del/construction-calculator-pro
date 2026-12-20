@@ -10,11 +10,14 @@ desktop.ini
 # Node
 node_modules/
 
-# Secrets & Signing (never commit)
+# Secrets, Keys & Private Docs (NEVER commit)
 *.keystore
 *.jks
 *.pem
+*.p12
+*.key
 *.env
 .env.*
+secrets/
 signing-info.txt
 05_مهم_جداً_لا_غنى_عنه/

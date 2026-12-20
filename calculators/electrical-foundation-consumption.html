@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>حاسبة تأسيس الكهرباء وحساب فاتورة الكهرباء الشهرية kWh | حاسبة المقاول</title>
-  <meta name="description" content="قدّر خامات تأسيس الكهرباء (خراطيم، لفات سلك، لوحة قواطع، برايز) مع حساب الاستهلاك الشهري بالكيلوواط والقاطع الرئيسي والفاتورة التقديرية.">
+  <title>حاسبة تأسيس الكهرباء والكابلات واللوحة وحساب الاستهلاك الشهري kWh | حاسبة المقاول</title>
+  <meta name="description" content="احسب خامات ومصنعية تأسيس الكهرباء (خراطيم، كابلات 1.5/2.5/4/6 مم، لوحة قواطع، نقاط ومفاتيح) بالإضافة للاستهلاك الشهري والفاتورة التقديرية.">
   <meta name="author" content="محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية">
   <meta name="theme-color" content="#0f1f33">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://abuelkher3344-del.github.io/construction-calculator-pro/calculators/electrical-foundation-consumption.html">
+  <script>(function(){try{var t=localStorage.getItem('ccp_theme_v1');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
   <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512x512.png">
@@ -18,13 +19,13 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_AR">
   <meta property="og:site_name" content="حاسبات البناء والتشطيب (حاسبة المقاول)">
-  <meta property="og:title" content="حاسبة تأسيس الكهرباء وحساب فاتورة الكهرباء الشهرية kWh | حاسبة المقاول">
-  <meta property="og:description" content="قدّر خامات تأسيس الكهرباء (خراطيم، لفات سلك، لوحة قواطع، برايز) مع حساب الاستهلاك الشهري بالكيلوواط والقاطع الرئيسي والفاتورة التقديرية.">
+  <meta property="og:title" content="حاسبة تأسيس الكهرباء والكابلات واللوحة وحساب الاستهلاك الشهري kWh | حاسبة المقاول">
+  <meta property="og:description" content="احسب خامات ومصنعية تأسيس الكهرباء (خراطيم، كابلات 1.5/2.5/4/6 مم، لوحة قواطع، نقاط ومفاتيح) بالإضافة للاستهلاك الشهري والفاتورة التقديرية.">
   <meta property="og:url" content="https://abuelkher3344-del.github.io/construction-calculator-pro/calculators/electrical-foundation-consumption.html">
   <meta property="og:image" content="https://abuelkher3344-del.github.io/construction-calculator-pro/assets/og-feature-1200x630.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="حاسبة تأسيس الكهرباء وحساب فاتورة الكهرباء الشهرية kWh | حاسبة المقاول">
-  <meta name="twitter:description" content="قدّر خامات تأسيس الكهرباء (خراطيم، لفات سلك، لوحة قواطع، برايز) مع حساب الاستهلاك الشهري بالكيلوواط والقاطع الرئيسي والفاتورة التقديرية.">
+  <meta name="twitter:title" content="حاسبة تأسيس الكهرباء والكابلات واللوحة وحساب الاستهلاك الشهري kWh | حاسبة المقاول">
+  <meta name="twitter:description" content="احسب خامات ومصنعية تأسيس الكهرباء (خراطيم، كابلات 1.5/2.5/4/6 مم، لوحة قواطع، نقاط ومفاتيح) بالإضافة للاستهلاك الشهري والفاتورة التقديرية.">
   <meta name="twitter:image" content="https://abuelkher3344-del.github.io/construction-calculator-pro/assets/og-feature-1200x630.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,8 +33,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../visual-inspector/visual-inspector.css">
   <link rel="stylesheet" href="../css/print.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"حاسبة تأسيس الكهرباء وتقدير الاستهلاك الشهري","url":"https://abuelkher3344-del.github.io/construction-calculator-pro/calculators/electrical-foundation-consumption.html","applicationCategory":"UtilityApplication","operatingSystem":"All","inLanguage":"ar","description":"قدّر خامات تأسيس الكهرباء (خراطيم، لفات سلك، لوحة قواطع، برايز) مع حساب الاستهلاك الشهري بالكيلوواط والقاطع الرئيسي والفاتورة التقديرية.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"محمود أبو الخير"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://abuelkher3344-del.github.io/construction-calculator-pro/"},{"@type":"ListItem","position":2,"name":"الأنظمة والواجهات والمصاعد","item":"https://abuelkher3344-del.github.io/construction-calculator-pro/#cat-systems"},{"@type":"ListItem","position":3,"name":"تأسيس الكهرباء والاستهلاك","item":"https://abuelkher3344-del.github.io/construction-calculator-pro/calculators/electrical-foundation-consumption.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ما هو مقطع السلك المناسب للمكيفات والإنارة؟","acceptedAnswer":{"@type":"Answer","text":"الإنارة غالباً 1.5 مم، البرايز العادية 2.5 مم، التكييف والسخان 4 مم أو 6 مم حسب القدرة ومسافة الخط."}},{"@type":"Question","name":"كيف يُحسب الاستهلاك الشهري بالكيلوواط؟","acceptedAnswer":{"@type":"Answer","text":"القدرة (بالكيلوواط) × عدد ساعات التشغيل اليومية × 30 يوماً = الاستهلاك الشهري (kWh)."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"حاسبة تأسيس الكهرباء والاستهلاك الشهري (نقاط، كابلات، لوحة)","url":"https://abuelkher3344-del.github.io/construction-calculator-pro/calculators/electrical-foundation-consumption.html","applicationCategory":"UtilityApplication","operatingSystem":"All","inLanguage":"ar","description":"احسب خامات ومصنعية تأسيس الكهرباء (خراطيم، كابلات 1.5/2.5/4/6 مم، لوحة قواطع، نقاط ومفاتيح) بالإضافة للاستهلاك الشهري والفاتورة التقديرية.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"محمود أبو الخير"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://abuelkher3344-del.github.io/construction-calculator-pro/"},{"@type":"ListItem","position":2,"name":"الكهرباء والسباكة والتكييف والعزل والمصاعد","item":"https://abuelkher3344-del.github.io/construction-calculator-pro/#cat-systems"},{"@type":"ListItem","position":3,"name":"تأسيس الكهرباء والاستهلاك الشهري","item":"https://abuelkher3344-del.github.io/construction-calculator-pro/calculators/electrical-foundation-consumption.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ما هو مقطع السلك المناسب لكل حمل؟","acceptedAnswer":{"@type":"Answer","text":"1.5 مم للإنارة، 2.5 مم للبرايز العادية، 4 مم للتكييف والسخان، و6 مم للأحمال العالية والخط المغذي للوحة."}},{"@type":"Question","name":"كيف يُحسب الاستهلاك الشهري؟","acceptedAnswer":{"@type":"Answer","text":"القدرة بالكيلوواط × ساعات التشغيل اليومية × 30 يوماً = الاستهلاك الشهري (kWh)."}}]}]}</script>
 </head>
 <body>
 
@@ -44,23 +46,39 @@
       <img class="brand-icon" src="../assets/icon.svg" alt="شعار حاسبة المقاول" width="42" height="42">
       <div class="brand-text">
         <span class="brand-title">حاسبات البناء والتشطيب (حاسبة المقاول)</span>
-        <span class="brand-sub">16 حاسبة هندسية • مصر / السعودية / عام • طباعة PDF</span>
+        <span class="brand-sub">16 حاسبة مستقلة • كاميرا وتقييم • مصر/السعودية/عام</span>
       </div>
     </a>
 
     <nav aria-label="التنقل الرئيسي">
       <ul class="nav-links" id="navLinks">
-        <li><a href="../index.html#catalog" class="">الحاسبات (16)</a></li>
+        <li>
+  <div class="nav-dropdown" id="headerCalcDropdown">
+    <button type="button" class="nav-dropdown-btn" id="headerCalcDropdownBtn" aria-expanded="false" aria-haspopup="true">
+      ☰ جميع الحاسبات (16) ▾
+    </button>
+    <div class="nav-dropdown-panel" role="menu" aria-label="القائمة الشاملة للحاسبات المستقلة">
+      <div class="nav-dd-grid"><div class="nav-dd-group"><h5>📐 المساحات والتحويلات والأبعاد</h5><ul><li><a href="../calculators/land-area-converter.html" class=""><span>🗺️</span><span>1. مساحة الأرض وتحويل الوحدات</span></a></li><li><a href="../calculators/apartment-room-hall.html" class=""><span>📏</span><span>2. مساحة الشقة والغرفة والصالة</span></a></li></ul></div><div class="nav-dd-group"><h5>🏗️ الحفر والخرسانة والهيكل العظم</h5><ul><li><a href="../calculators/excavation-concrete.html" class=""><span>🚜</span><span>3. الحفر والردم والخرسانة العادية والمسلحة</span></a></li><li><a href="../calculators/steel-cement-aggregates.html" class=""><span>🔩</span><span>4. حديد التسليح والأسمنت والرمل والسن</span></a></li><li><a href="../calculators/blocks-bricks.html" class=""><span>🧱</span><span>5. البلوك والطوب والمونة</span></a></li><li><a href="../calculators/comprehensive-building-cost.html" class=""><span>🏛️</span><span>16. تكلفة بناء شاملة (مواد ومصنعية)</span></a></li></ul></div><div class="nav-dd-group"><h5>🎨 التشطيبات الداخلية والخارجية</h5><ul><li><a href="../calculators/plastering-mahara.html" class=""><span>🪣</span><span>6. المحارة / اللياسة الداخلية والخارجية</span></a></li><li><a href="../calculators/ceramics-porcelain.html" class=""><span>💠</span><span>7. السيراميك والبورسلان</span></a></li><li><a href="../calculators/marble-granite-stairs.html" class=""><span>🪨</span><span>8. الرخام والجرانيت والدرج والمطابخ</span></a></li><li><a href="../calculators/painting-gypsum.html" class=""><span>🎨</span><span>9. الدهانات والمعجون والجبس بورد</span></a></li><li><a href="../calculators/exterior-facades.html" class=""><span>🏢</span><span>12. الواجهات الخارجية والسقالات</span></a></li></ul></div><div class="nav-dd-group"><h5>⚡ الكهرباء والسباكة والتكييف والعزل والمصاعد</h5><ul><li><a href="../calculators/electrical-foundation-consumption.html" class="active"><span>⚡</span><span>10. تأسيس الكهرباء والاستهلاك الشهري</span></a></li><li><a href="../calculators/plumbing-drainage.html" class=""><span>🚿</span><span>11. السباكة والصرف والخزانات</span></a></li><li><a href="../calculators/elevators-cost-maintenance.html" class=""><span>🛗</span><span>13. المصاعد والتكلفة والصيانة</span></a></li><li><a href="../calculators/lighting-hvac-btu.html" class=""><span>💡</span><span>14. الإضاءات والسبوتات والتكييف (BTU)</span></a></li><li><a href="../calculators/waterproofing-thermal-insulation.html" class=""><span>🛡️</span><span>15. العزل المائي والحراري والخزانات</span></a></li></ul></div></div>
+    </div>
+  </div></li>
+        <li><a href="../index.html#catalog" class="">الدليل</a></li>
         <li><a href="../index.html#sites">مواقعنا</a></li>
-        <li><a href="../index.html#apps">تطبيقاتنا</a></li>
-        <li><a href="../index.html#faq">الأسئلة الشائعة</a></li>
         <li><a href="../privacy.html" class="">الخصوصية</a></li>
       </ul>
     </nav>
 
     <div class="header-actions">
+      <button type="button" class="header-visual-btn" data-open-visual="camera" data-visual-mode="electrical" aria-label="فتح الكاميرا للتصوير المباشر" title="فتح الكاميرا للتصوير المباشر">
+        📷 <span>الكاميرا</span>
+      </button>
+      <button type="button" class="header-visual-btn" data-open-visual="upload" data-visual-mode="electrical" aria-label="رفع صورة أو فيديو" title="رفع صورة أو فيديو">
+        🖼️ <span>صورة</span>
+      </button>
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="تبديل الوضع الليلي والنهاري">
+        🌙 <span>ليلي</span>
+      </button>
       <button type="button" class="cart-toggle-btn" data-open-cart aria-label="فتح سلة المقايسة">
-        <span>سلة المقايسة</span>
+        <span>السلة</span>
         <span class="cart-badge" id="headerCartCount">0</span>
       </button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
@@ -79,14 +97,14 @@
   <div class="container">
     <nav class="breadcrumbs no-print" aria-label="مسار التنقل">
       <a href="../index.html">الرئيسية</a><span>/</span>
-      <a href="../index.html#cat-systems">الأنظمة والواجهات والمصاعد</a><span>/</span>
-      <span>تأسيس الكهرباء والاستهلاك</span>
+      <a href="../index.html#cat-systems">الكهرباء والسباكة والتكييف والعزل والمصاعد</a><span>/</span>
+      <span>حاسبة #10: تأسيس الكهرباء والاستهلاك الشهري</span>
     </nav>
     <div class="calc-hero-row">
       <div class="calc-hero-icon" aria-hidden="true">⚡</div>
       <div>
-        <h1>حاسبة تأسيس الكهرباء وتقدير الاستهلاك الشهري</h1>
-        <p>جزآن في حاسبة واحدة: تقدير تكلفة خامات ومصنعية تأسيس الكهرباء + حساب استهلاك الأجهزة الشهري (kWh) والفاتورة.</p>
+        <h1>حاسبة تأسيس الكهرباء والاستهلاك الشهري (نقاط، كابلات، لوحة)</h1>
+        <p>نقاط الكهرباء، لفات الأسلاك والكابلات، لوحة القواطع، القاطع الرئيسي، وحساب الاستهلاك والفاتورة الشهرية.</p>
       </div>
     </div>
   </div>
@@ -95,8 +113,37 @@
 <main id="mainContent" class="container">
   <div id="calcApp" data-calc-id="electrical-foundation-consumption">
     
+  <div class="calc-jump-bar no-print" role="navigation" aria-label="التنقل السريع بين الحاسبات المستقلة">
+    <div class="calc-jump-left">
+      <label for="calcQuickJump">📂 الانتقال المباشر بين الحاسبات (16):</label>
+      <select id="calcQuickJump" class="calc-jump-select"><optgroup label="📐 المساحات والتحويلات والأبعاد"><option value="land-area-converter.html" >1. مساحة الأرض وتحويل الوحدات</option><option value="apartment-room-hall.html" >2. مساحة الشقة والغرفة والصالة</option></optgroup><optgroup label="🏗️ الحفر والخرسانة والهيكل العظم"><option value="excavation-concrete.html" >3. الحفر والردم والخرسانة العادية والمسلحة</option><option value="steel-cement-aggregates.html" >4. حديد التسليح والأسمنت والرمل والسن</option><option value="blocks-bricks.html" >5. البلوك والطوب والمونة</option><option value="comprehensive-building-cost.html" >16. تكلفة بناء شاملة (مواد ومصنعية)</option></optgroup><optgroup label="🎨 التشطيبات الداخلية والخارجية"><option value="plastering-mahara.html" >6. المحارة / اللياسة الداخلية والخارجية</option><option value="ceramics-porcelain.html" >7. السيراميك والبورسلان</option><option value="marble-granite-stairs.html" >8. الرخام والجرانيت والدرج والمطابخ</option><option value="painting-gypsum.html" >9. الدهانات والمعجون والجبس بورد</option><option value="exterior-facades.html" >12. الواجهات الخارجية والسقالات</option></optgroup><optgroup label="⚡ الكهرباء والسباكة والتكييف والعزل والمصاعد"><option value="electrical-foundation-consumption.html" selected>10. تأسيس الكهرباء والاستهلاك الشهري</option><option value="plumbing-drainage.html" >11. السباكة والصرف والخزانات</option><option value="elevators-cost-maintenance.html" >13. المصاعد والتكلفة والصيانة</option><option value="lighting-hvac-btu.html" >14. الإضاءات والسبوتات والتكييف (BTU)</option><option value="waterproofing-thermal-insulation.html" >15. العزل المائي والحراري والخزانات</option></optgroup></select>
+    </div>
+    <div class="calc-jump-nav">
+      <a class="btn btn-secondary btn-sm" href="painting-gypsum.html" title="الدهانات والمعجون والجبس بورد">→ السابقة</a>
+      <a class="btn btn-secondary btn-sm" href="plumbing-drainage.html" title="السباكة والصرف والخزانات">التالية ←</a>
+    </div>
+  </div>
+
+    <!-- شريط الأزرار الموحد داخل كل حاسبة (6 أزرار مرتبة) -->
+    <div class="calc-action-bar no-print" role="toolbar" aria-label="شريط أدوات الحاسبة الموحد">
+      <button type="button" class="btn btn-danger btn-sm" id="clearFieldsBtn">🧹 إفراغ الحقول</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="autoFillBtn">✨ ملء تلقائي</button>
+      <button type="button" class="btn btn-teal btn-sm" id="calculateNowBtn">🧮 احسب الآن</button>
+      <button type="button" class="btn btn-primary btn-sm" id="addToCartBtn">➕ إضافة للمقايسة</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="resetInputsBtn">↺ إعادة ضبط</button>
+      <button type="button" class="btn btn-navy btn-sm" id="openVisualInspectorBtn" data-open-visual="open" data-visual-mode="electrical">📷 كاميرا/صورة</button>
+    </div>
+
+    <div class="calc-visual-bar no-print">
+      <span>📷 معاينة بصرية سريعة لهذه الحاسبة (استرشادي أولي):</span>
+      <button type="button" class="btn btn-primary btn-sm" data-open-visual="camera" data-visual-mode="electrical">فتح الكاميرا للتصوير المباشر</button>
+      <button type="button" class="btn btn-teal btn-sm" data-open-visual="upload" data-visual-mode="electrical">رفع صورة / فيديو</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-open-visual="manual" data-visual-mode="electrical">تأكيد الأبعاد يدوياً</button>
+    </div>
+
+    
 <div class="disclaimer-banner" role="note">
-  <strong>⚠️ إخلاء مسؤولية هندسي ومالي:</strong> جميع النتائج والكميات والأسعار المعروضة في هذا الموقع هي <strong>أرقام تقديرية واسترشادية فقط</strong> لأغراض التخطيط المبدئي وإعداد المقايسات الأولية، وتختلف فعلياً حسب طبيعة التربة والمنطقة وجودة الخامات وتقلبات السوق. <strong>ولا تغني بأي حال عن المخططات الهندسية المعتمدة، أو تقارير التربة، أو الإشراف الهندسي، أو التراخيص الرسمية.</strong>
+  <strong>⚠️ إخلاء مسؤولية هندسي ومالي:</strong> جميع النتائج والكميات والأسعار والتقييمات البصرية المعروضة في هذا الموقع هي <strong>أرقام تقديرية واسترشادية فقط</strong> لأغراض التخطيط المبدئي وإعداد المقايسات الأولية، وتختلف فعلياً حسب طبيعة التربة والمنطقة وجودة الخامات وتقلبات السوق. <strong>ولا تغني بأي حال عن المخططات الهندسية المعتمدة، أو تقارير التربة، أو الإشراف الهندسي، أو التراخيص الرسمية.</strong>
 </div>
     
 <aside class="ad-slot no-print" aria-label="مساحة إعلانية" data-ad-position="calc-top">
@@ -108,54 +155,59 @@
 </aside>
 
     <div class="calc-workspace">
-      <!-- عمود المدخلات -->
+      <!-- عمود المدخلات الخاصة بهذه الحاسبة -->
       <div>
         <section class="panel">
           <h2 class="panel-title">
-            <span>⚙️ المدخلات الهندسية</span>
-            <button type="button" class="btn btn-ghost btn-sm no-print" id="resetInputsBtn">إعادة ضبط</button>
+            <span>⚙️ المدخلات الهندسية الخاصة (تأسيس الكهرباء والاستهلاك الشهري)</span>
+            <span class="calc-badge">وحدة مستقلة #10</span>
           </h2>
           <form id="calcInputsForm" class="form-grid" onsubmit="return false;">
             
     <div class="field" id="wrap_flatArea">
-      <label for="inp_flatArea">مسطح الوحدة (م²)</label>
-      <input type="number" id="inp_flatArea" value="130" min="20"  step="5">
+      <label for="inp_flatArea">مسطح الوحدة / الشقة (م²)</label>
+      <input type="number" id="inp_flatArea" value="130" placeholder="0" min="0"  step="5">
       
     </div>
     <div class="field" id="wrap_rooms">
       <label for="inp_rooms">عدد الغرف والصالات</label>
-      <input type="number" id="inp_rooms" value="4" min="1" max="15" step="1">
-      
-    </div>
-    <div class="field" id="wrap_acCount">
-      <label for="inp_acCount">عدد نقاط / أجهزة التكييف</label>
-      <input type="number" id="inp_acCount" value="3" min="0" max="15" step="1">
+      <input type="number" id="inp_rooms" value="4" placeholder="0" min="0" max="20" step="1">
       
     </div>
     <div class="field" id="wrap_pointsCount">
-      <label for="inp_pointsCount">عدد نقاط الإضاءة والبرايز</label>
-      <input type="number" id="inp_pointsCount" value="55" min="10" max="250" step="5">
+      <label for="inp_pointsCount">عدد نقاط الإضاءة والبرايز والأزرار</label>
+      <input type="number" id="inp_pointsCount" value="58" placeholder="0" min="0" max="300" step="2">
       
     </div>
+    <div class="field" id="wrap_acCount">
+      <label for="inp_acCount">عدد خطوط / أجهزة التكييف</label>
+      <input type="number" id="inp_acCount" value="3" placeholder="0" min="0" max="20" step="1">
+      
+    </div>
+      <div class="field" id="wrap_panelWays">
+        <label for="inp_panelWays">سعة لوحة القواطع الفرعية</label>
+        <select id="inp_panelWays"><option value="12" >12 خط / قاطع (شقة صغيرة)</option><option value="18" selected>18 خط / قاطع (شقة متوسطة)</option><option value="24" >24 خط / قاطع (شقة كبيرة / دوبلكس)</option><option value="36" >36 خط / قاطع (فيلا / طابق كامل)</option></select>
+        
+      </div>
     <div class="field" id="wrap_acHours">
       <label for="inp_acHours">متوسط تشغيل التكييف يومياً (ساعة)</label>
-      <input type="number" id="inp_acHours" value="6" min="0" max="24" step="0.5">
+      <input type="number" id="inp_acHours" value="6" placeholder="0" min="0" max="24" step="0.5">
       
     </div>
     <div class="field" id="wrap_heaterCount">
       <label for="inp_heaterCount">عدد السخانات الكهربائية</label>
-      <input type="number" id="inp_heaterCount" value="1" min="0" max="6" step="1">
+      <input type="number" id="inp_heaterCount" value="1" placeholder="0" min="0" max="8" step="1">
       
     </div>
     <div class="field" id="wrap_otherKwhDay">
       <label for="inp_otherKwhDay">استهلاك باقي الأجهزة يومياً (kWh)</label>
-      <input type="number" id="inp_otherKwhDay" value="8" min="1" max="80" step="1">
-      <span class="hint">ثلاجة، غسالة، تلفاز، إضاءة</span>
+      <input type="number" id="inp_otherKwhDay" value="8" placeholder="0" min="0" max="100" step="1">
+      
     </div>
     <div class="field" id="wrap_kwhRateOverride">
-      <label for="inp_kwhRateOverride">تعريفة الكيلوواط (اختياري)</label>
-      <input type="number" id="inp_kwhRateOverride" value="0" min="0"  step="0.05">
-      <span class="hint">اتركه 0 لاستخدام تعريفة المنطقة الافتراضية</span>
+      <label for="inp_kwhRateOverride">سعر الكيلوواط (0 = تعريفة المنطقة)</label>
+      <input type="number" id="inp_kwhRateOverride" value="0" placeholder="0" min="0"  step="0.05">
+      
     </div>
           </form>
 
@@ -165,7 +217,7 @@
               <span class="waste-value" id="wasteVal">7%</span>
             </div>
             <input type="range" id="wasteSlider" min="0" max="30" step="1" value="7" aria-label="نسبة الاحتياطي والهالك">
-            <div class="hint" style="font-size:0.75rem; color:var(--text-light); margin-top:4px;">يوصى بـ 5% للخرسانة والحديد، و7–10% للطوب والمحارة والسيراميك، وحتى 15% للقص المائل.</div>
+            <div class="hint" style="font-size:0.75rem; color:var(--text-light); margin-top:4px;">يوصى بـ 5% للخرسانة والحديد، و7–10% للطوب والمحارة والسيراميك والعزل، وحتى 15% للقص المائل.</div>
           </div>
 
           <details class="prices-details no-print">
@@ -182,23 +234,25 @@
 
         <section class="panel no-print">
           <h2 class="panel-title"><span>💡 ملاحظات وإرشادات هندسية</span></h2>
-          <ul class="tips-list"><li>لا تشارك خطوط التكييف أو السخانات أو الغسالات مع خطوط البرايز العادية؛ خصص لكل حمل كبير قاطعاً مستقلاً.</li><li>التأريض الجيد وقاطع التسرب الأرضي (ELCB/RCCB) يحميان الأسرة والأجهزة.</li><li>اختر أسلاكاً نحاسية معتمدة ولا توفر في مقاطع الأسلاك لحماية المبنى من ارتفاع الحرارة.</li></ul>
+          <ul class="tips-list"><li>خصّص خطاً مستقلاً لكل تكييف وسخان وميكروويف بأسلاك 4 مم أو 6 مم حسب القدرة.</li><li>وجود قاطع تسرب أرضي (RCCB/ELCB) وتأريض جيد ضروري لحماية الأسرة والأجهزة.</li><li>ارتفاعات التأسيس القياسية: المفاتيح 115–120 سم، البرايز العادية 35–40 سم، المطبخ 115 سم، التكييف 210–220 سم.</li></ul>
         </section>
       </div>
 
       <!-- عمود النتائج والمقايسة -->
       <div>
-        <section class="panel">
+        <section class="panel" id="resultsPanel">
           <div class="active-total-box">
             <div>
               <div class="active-total-label" id="activeTotalLabel">التكلفة التقديرية</div>
               <div class="active-total-value" id="activeTotalValue">—</div>
               <div class="active-total-sub" id="activeTotalSub">—</div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm no-print" id="addToCartBtn">➕ أضف إلى سلة المقايسة</button>
           </div>
 
-          <h2 class="panel-title"><span>📊 مقارنة 3 سيناريوهات (اختر ما يناسب ميزانيتك)</span></h2>
+          <!-- فصل واضح بين المواد والمصنعية -->
+          <div class="ml-split-grid" id="materialsLaborSplit" aria-label="فصل تكلفة المواد والمصنعية"></div>
+
+          <h2 class="panel-title"><span>📊 مقارنة 3 سيناريوهات (اقتصادي / متوسط / فاخر)</span></h2>
           <div class="scenarios-grid" id="scenariosGrid"></div>
 
           <h2 class="panel-title"><span>📐 الكميات والمؤشرات الرئيسية</span></h2>
@@ -239,23 +293,23 @@
       <div class="section-header">
         <div>
           <span class="section-kicker">أسئلة يتكرر طرحها</span>
-          <h2 class="section-title">الأسئلة الشائعة حول تأسيس الكهرباء والاستهلاك</h2>
+          <h2 class="section-title">الأسئلة الشائعة حول تأسيس الكهرباء والاستهلاك الشهري</h2>
         </div>
       </div>
       <div class="faq-list">
     <div class="faq-item open">
       <button type="button" class="faq-question" aria-expanded="true">
-        <span>ما هو مقطع السلك المناسب للمكيفات والإنارة؟</span>
+        <span>ما هو مقطع السلك المناسب لكل حمل؟</span>
         <span class="faq-chevron" aria-hidden="true">▾</span>
       </button>
-      <div class="faq-answer">الإنارة غالباً 1.5 مم، البرايز العادية 2.5 مم، التكييف والسخان 4 مم أو 6 مم حسب القدرة ومسافة الخط.</div>
+      <div class="faq-answer">1.5 مم للإنارة، 2.5 مم للبرايز العادية، 4 مم للتكييف والسخان، و6 مم للأحمال العالية والخط المغذي للوحة.</div>
     </div>
     <div class="faq-item ">
       <button type="button" class="faq-question" aria-expanded="false">
-        <span>كيف يُحسب الاستهلاك الشهري بالكيلوواط؟</span>
+        <span>كيف يُحسب الاستهلاك الشهري؟</span>
         <span class="faq-chevron" aria-hidden="true">▾</span>
       </button>
-      <div class="faq-answer">القدرة (بالكيلوواط) × عدد ساعات التشغيل اليومية × 30 يوماً = الاستهلاك الشهري (kWh).</div>
+      <div class="faq-answer">القدرة بالكيلوواط × ساعات التشغيل اليومية × 30 يوماً = الاستهلاك الشهري (kWh).</div>
     </div></div>
     </section>
 
@@ -263,7 +317,7 @@
       <div class="section-header">
         <div>
           <span class="section-kicker">أدوات مكملة</span>
-          <h2 class="section-title">حاسبات ذات صلة</h2>
+          <h2 class="section-title">حاسبات مستقلة ذات صلة</h2>
         </div>
         <a class="btn btn-secondary btn-sm" href="../index.html#catalog">جميع الحاسبات (16) ←</a>
       </div>
@@ -271,33 +325,33 @@
     <a class="calc-card" href="plumbing-drainage.html">
       <div class="calc-card-top">
         <div class="calc-icon" aria-hidden="true">🚿</div>
-        <span class="calc-badge">سباكة وصرف</span>
+        <span class="calc-badge">#11 • سباكة وصرف</span>
       </div>
       <h4>السباكة والصرف والخزانات</h4>
-      <div class="calc-card-foot"><span>افتح الحاسبة</span><span aria-hidden="true">←</span></div>
-    </a>
-    <a class="calc-card" href="exterior-facades.html">
-      <div class="calc-card-top">
-        <div class="calc-icon" aria-hidden="true">🏢</div>
-        <span class="calc-badge">واجهات خارجية</span>
-      </div>
-      <h4>الواجهات الخارجية</h4>
       <div class="calc-card-foot"><span>افتح الحاسبة</span><span aria-hidden="true">←</span></div>
     </a>
     <a class="calc-card" href="elevators-cost-maintenance.html">
       <div class="calc-card-top">
         <div class="calc-icon" aria-hidden="true">🛗</div>
-        <span class="calc-badge">مصاعد وتشغيل</span>
+        <span class="calc-badge">#13 • مصاعد وتشغيل</span>
       </div>
       <h4>المصاعد والتكلفة والصيانة</h4>
       <div class="calc-card-foot"><span>افتح الحاسبة</span><span aria-hidden="true">←</span></div>
     </a>
-    <a class="calc-card" href="land-area-converter.html">
+    <a class="calc-card" href="lighting-hvac-btu.html">
       <div class="calc-card-top">
-        <div class="calc-icon" aria-hidden="true">🗺️</div>
-        <span class="calc-badge">مساحات وتحويلات</span>
+        <div class="calc-icon" aria-hidden="true">💡</div>
+        <span class="calc-badge">#14 • إضاءة وتكييف BTU</span>
       </div>
-      <h4>مساحة الأرض وتحويل الوحدات</h4>
+      <h4>الإضاءات والسبوتات والتكييف (BTU)</h4>
+      <div class="calc-card-foot"><span>افتح الحاسبة</span><span aria-hidden="true">←</span></div>
+    </a>
+    <a class="calc-card" href="waterproofing-thermal-insulation.html">
+      <div class="calc-card-top">
+        <div class="calc-icon" aria-hidden="true">🛡️</div>
+        <span class="calc-badge">#15 • عزل وخزانات</span>
+      </div>
+      <h4>العزل المائي والحراري والخزانات</h4>
       <div class="calc-card-foot"><span>افتح الحاسبة</span><span aria-hidden="true">←</span></div>
     </a></div>
     </section>
@@ -313,17 +367,17 @@
           <img src="../assets/icon.svg" alt="شعار حاسبة المقاول" width="42" height="42">
           <div>
             <strong>حاسبات البناء والتشطيب (حاسبة المقاول)</strong>
-            <span>16 حاسبة هندسية • يعمل 100% داخل متصفحك</span>
+            <span>16 حاسبة هندسية مستقلة • الإصدار 2.0.0</span>
           </div>
         </div>
         <p class="footer-about">
-          منصة عربية شاملة لحساب المساحات والكميات وتقدير تكاليف البناء والتشطيب والمقايسات المبدئية، مع تبديل سريع للعملة واللهجة (مصر: ريف/محافظات/بندر/قاهرة، السعودية، عام)، ومقارنة 3 سيناريوهات، وحفظ محلي وسلة مقايسة قابلة للطباعة PDF ومشاركة واتساب.
+          منصة عربية شاملة تضم 16 حاسبة مستقلة تماماً لحساب المساحات والكميات وتقدير تكاليف البناء والتشطيب والمقايسات، مع وحدة معاينة بصرية (كاميرا / صور / فيديو)، وضع ليلي ونهاري، تبديل المناطق والعملات، وسلة مقايسة PDF وواتساب.
         </p>
       </div>
 
       <div class="footer-col">
         <h4>أقسام الحاسبات</h4>
-        <ul class="footer-links"><li><a href="../index.html#cat-areas">📐 المساحات والضرب والتحويلات</a></li><li><a href="../index.html#cat-structural">🏗️ العظم والمراحل الإنشائية</a></li><li><a href="../index.html#cat-finishing">🎨 التشطيب الداخلي</a></li><li><a href="../index.html#cat-systems">⚡ الأنظمة والواجهات والمصاعد</a></li></ul>
+        <ul class="footer-links"><li><a href="../index.html#cat-areas">📐 المساحات والتحويلات والأبعاد</a></li><li><a href="../index.html#cat-structural">🏗️ الحفر والخرسانة والهيكل العظم</a></li><li><a href="../index.html#cat-finishing">🎨 التشطيبات الداخلية والخارجية</a></li><li><a href="../index.html#cat-systems">⚡ الكهرباء والسباكة والتكييف والعزل والمصاعد</a></li></ul>
       </div>
 
       <div class="footer-col">
@@ -348,14 +402,16 @@
 
     <div class="footer-bottom">
       <div class="footer-signature">محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية</div>
-      <div>© 2026 جميع الحقوق محفوظة — جميع الأرقام تقديرية واسترشادية فقط ولا تغني عن المخططات الهندسية والتراخيص.</div>
+      <div>© 2026 جميع الحقوق محفوظة — جميع الأرقام والتقييمات البصرية تقديرية واسترشادية فقط ولا تغني عن المخططات الهندسية والتراخيص.</div>
     </div>
   </div>
 </footer>
 <script src="../js/profiles-data.js" defer></script>
 <script src="../js/calculators-data.js" defer></script>
 <script src="../js/engine.js" defer></script>
+<script src="../js/calculators/electrical-foundation-consumption.js" defer></script>
 <script src="../js/boq-cart.js" defer></script>
+<script src="../visual-inspector/visual-inspector.js" defer></script>
 <script src="../js/calculator-page.js" defer></script>
 </body>
 </html>

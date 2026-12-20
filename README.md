@@ -1,45 +1,45 @@
-# حاسبات البناء والتشطيب (حاسبة المقاول)
+# حاسبات البناء والتشطيب (حاسبة المقاول) (v2.0.0)
 
-موقع عربي سريع وخفيف يعمل بالكامل على جانب العميل (**Client-Side 100%**) بدون سيرفر أو تسجيل دخول، ويضم **16 حاسبة هندسية** عبر **4 أقسام** لتقدير الكميات والتكاليف والمقايسات المبدئية.
+موقع عربي متكامل يعمل بالكامل على جانب العميل (**Client-Side 100%**) ويضم **16 حاسبة هندسية مستقلة تماماً** (لكل حاسبة ملفها ومدخلاتها ومعادلاتها الخاصة)، بالإضافة إلى وحدة معاينة بصرية مستقلة (`visual-inspector/`) جاهزة للنقل إلى تطبيق أندرويد لاحقاً.
 
 - **الرابط المباشر (GitHub Pages):** https://abuelkher3344-del.github.io/construction-calculator-pro/
 - **مستودع GitHub:** https://github.com/abuelkher3344-del/construction-calculator-pro
 
-## المزايا الرئيسية
-- مبدّل سريع للعملة واللهجة (مصر: ريف / محافظات / بندر / القاهرة الكبرى، السعودية ر.س، عام $).
-- تعديل يدوي لأسعار الخامات والمصنعية مع حفظ تلقائي محلي عبر `LocalStorage`.
-- مقارنة 3 سيناريوهات (**اقتصادي / متوسط / فاخر**) مع نسبة احتياطي/هالك (0%–30%).
-- سلة مقايسة مبدئية (**BOQ Cart**) قابلة للطباعة **PDF** نظيف (`@media print`) ومشاركة **واتساب** ونسخ النص.
-- صفحات مستقلة لكل حاسبة لدعم **SEO** و **FAQPage Schema** و **WebApplication Schema** ومساحات نظيفة لـ **Google AdSense** خارج الطباعة.
-- إخلاء مسؤولية واضح أن جميع الأرقام تقديرية واسترشادية ولا تغني عن المخططات الهندسية والتراخيص.
+## أبرز مزايا الإصدار v2.0.0
+- **استقلالية تامة:** 16 ملف JS مستقل داخل `js/calculators/` + 16 صفحة HTML مستقلة داخل `calculators/`.
+- **بحث عربي ذكي فوري** مع تطبيع الحروف (أ/إ/آ/ة/ى) وقائمة منسدلة شاملة في الهيدر وبداية كل حاسبة.
+- **شريط أزرار موحد (6 أزرار):** `إفراغ الحقول | ملء تلقائي | احسب الآن | إضافة للمقايسة | إعادة ضبط | كاميرا/صورة`.
+- **وحدة المعاينة البصرية والتقييم الذكي (`visual-inspector/`):** كاميرا مباشرة، رفع صور/فيديو، معايرة بنقطتين، زر **تأكيد الأبعاد يدوياً**، 4 تبويبات تقييم، تصدير PDF/واتساب/سلة المقايسة.
+- **الوضع الليلي/النهاري** محفوظ في `LocalStorage` مع بقاء ورقة طباعة A4 PDF بيضاء ونظيفة دائماً.
+- **تخصيص عميق للمناطق:** مصر (ريف/محافظات/بندر/القاهرة الكبرى)، السعودية، وعام — مع مقارنة 3 سيناريوهات وفصل صريح بين **المواد** و**المصنعية** في حاسبة تكلفة البناء الشاملة.
 
-## الحاسبات المنفّذة (16 حاسبة)
+## الحاسبات المستقلة الـ 16
 
-### 📐 المساحات والضرب والتحويلات (3)
-- [مساحة الأرض وتحويل الوحدات](calculators/land-area-converter.html)
-- [مساحة الشقة ونسبة التحميل](calculators/apartment-area.html)
-- [مساحة الغرفة والصالة](calculators/room-hall-area.html)
+### 📐 المساحات والتحويلات والأبعاد (2)
+- [1. مساحة الأرض وتحويل الوحدات](calculators/land-area-converter.html) — وحدة مستقلة: `js/calculators/land-area-converter.js`
+- [2. مساحة الشقة والغرفة والصالة](calculators/apartment-room-hall.html) — وحدة مستقلة: `js/calculators/apartment-room-hall.js`
 
-### 🏗️ العظم والمراحل الإنشائية (4)
-- [الحفر والإحلال والردم](calculators/excavation-backfill.html)
-- [الخرسانة والحديد والأسمنت](calculators/concrete-steel-cement.html)
-- [البلوك والطوب والمونة](calculators/blocks-bricks.html)
-- [تكلفة البناء العظم الشاملة](calculators/structural-turnkey-estimate.html)
+### 🏗️ الحفر والخرسانة والهيكل العظم (4)
+- [3. الحفر والردم والخرسانة العادية والمسلحة](calculators/excavation-concrete.html) — وحدة مستقلة: `js/calculators/excavation-concrete.js`
+- [4. حديد التسليح والأسمنت والرمل والسن](calculators/steel-cement-aggregates.html) — وحدة مستقلة: `js/calculators/steel-cement-aggregates.js`
+- [5. البلوك والطوب والمونة](calculators/blocks-bricks.html) — وحدة مستقلة: `js/calculators/blocks-bricks.js`
+- [16. تكلفة بناء شاملة (مواد ومصنعية)](calculators/comprehensive-building-cost.html) — وحدة مستقلة: `js/calculators/comprehensive-building-cost.js`
 
-### 🎨 التشطيب الداخلي (5)
-- [المحارة واللياسة](calculators/plastering-mahara.html)
-- [السيراميك والبورسلان والرخام](calculators/ceramics-porcelain.html)
-- [الدهانات والمعجون والأساس](calculators/painting-putty.html)
-- [الجبس بورد والأسقف المعلقة](calculators/gypsum-board.html)
-- [الإضاءات والسبوتات](calculators/lighting-spots.html)
+### 🎨 التشطيبات الداخلية والخارجية (5)
+- [6. المحارة / اللياسة الداخلية والخارجية](calculators/plastering-mahara.html) — وحدة مستقلة: `js/calculators/plastering-mahara.js`
+- [7. السيراميك والبورسلان](calculators/ceramics-porcelain.html) — وحدة مستقلة: `js/calculators/ceramics-porcelain.js`
+- [8. الرخام والجرانيت والدرج والمطابخ](calculators/marble-granite-stairs.html) — وحدة مستقلة: `js/calculators/marble-granite-stairs.js`
+- [9. الدهانات والمعجون والجبس بورد](calculators/painting-gypsum.html) — وحدة مستقلة: `js/calculators/painting-gypsum.js`
+- [12. الواجهات الخارجية والسقالات](calculators/exterior-facades.html) — وحدة مستقلة: `js/calculators/exterior-facades.js`
 
-### ⚡ الأنظمة والواجهات والمصاعد (4)
-- [تأسيس الكهرباء والاستهلاك](calculators/electrical-foundation-consumption.html)
-- [السباكة والصرف والخزانات](calculators/plumbing-drainage.html)
-- [الواجهات الخارجية](calculators/exterior-facades.html)
-- [المصاعد والتكلفة والصيانة](calculators/elevators-cost-maintenance.html)
+### ⚡ الكهرباء والسباكة والتكييف والعزل والمصاعد (5)
+- [10. تأسيس الكهرباء والاستهلاك الشهري](calculators/electrical-foundation-consumption.html) — وحدة مستقلة: `js/calculators/electrical-foundation-consumption.js`
+- [11. السباكة والصرف والخزانات](calculators/plumbing-drainage.html) — وحدة مستقلة: `js/calculators/plumbing-drainage.js`
+- [13. المصاعد والتكلفة والصيانة](calculators/elevators-cost-maintenance.html) — وحدة مستقلة: `js/calculators/elevators-cost-maintenance.js`
+- [14. الإضاءات والسبوتات والتكييف (BTU)](calculators/lighting-hvac-btu.html) — وحدة مستقلة: `js/calculators/lighting-hvac-btu.js`
+- [15. العزل المائي والحراري والخزانات](calculators/waterproofing-thermal-insulation.html) — وحدة مستقلة: `js/calculators/waterproofing-thermal-insulation.js`
 
-## إعادة توليد الصفحات بعد تعديل البيانات
+## إعادة توليد الصفحات والاختبار الآلي
 ```bash
 node scripts/build-pages.mjs
 node scripts/test-engine.mjs
@@ -51,4 +51,4 @@ node scripts/test-engine.mjs
 - **صانع العقود والنماذج الرسمية:** https://abuelkher3344-del.github.io/contracts-builder-pro/
 
 ---
-**محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية** — abuelkher3344@gmail.com
+**محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية** — جميع الأرقام والتقييمات البصرية تقديرية واسترشادية فقط.

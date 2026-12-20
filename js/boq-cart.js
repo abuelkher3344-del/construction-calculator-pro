@@ -1,8 +1,9 @@
-/* إدارة LocalStorage وسلة المقايسة المبدئية (BOQ Cart) والطباعة ومشاركة واتساب */
+/* إدارة الوضع الليلي/النهاري، القائمة المنسدلة الشاملة، LocalStorage، سلة المقايسة (BOQ Cart)، والطباعة وواتساب */
 (function () {
   const KEY_CART = 'ccp_boq_cart_v1';
   const KEY_META = 'ccp_boq_meta_v1';
   const KEY_PROFILE = 'ccp_profile_v1';
+  const KEY_THEME = 'ccp_theme_v1';
 
   function loadJson(key, fallback) {
     try {
@@ -14,9 +15,37 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
   }
 
+  /* ====== الوضع الليلي / النهاري ====== */
+  function getTheme() {
+    try {
+      const saved = localStorage.getItem(KEY_THEME);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch {}
+    return 'light';
+  }
+  function applyTheme(theme) {
+    const t = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(KEY_THEME, t); } catch {}
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(t === 'dark'));
+      btn.innerHTML = t === 'dark' ? '☀️ <span>نهاري</span>' : '🌙 <span>ليلي</span>';
+      btn.title = t === 'dark' ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي';
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#09111d' : '#0f1f33');
+  }
+  function toggleTheme() {
+    applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  /* ====== المنطقة والعملة ====== */
   function getProfileId() {
-    const saved = localStorage.getItem(KEY_PROFILE);
-    if (saved && window.CCP_PROFILES && window.CCP_PROFILES.PROFILES[saved]) return saved;
+    try {
+      const saved = localStorage.getItem(KEY_PROFILE);
+      if (saved && window.CCP_PROFILES && window.CCP_PROFILES.PROFILES[saved]) return saved;
+    } catch {}
     return (window.CCP_PROFILES && window.CCP_PROFILES.DEFAULT_PROFILE) || 'eg-gov';
   }
   function setProfileId(id) {
@@ -32,6 +61,7 @@
     return window.CCP_PROFILES.PROFILES[id];
   }
 
+  /* ====== سلة المقايسة ====== */
   function getCart() { return loadJson(KEY_CART, []); }
   function saveCart(items) { saveJson(KEY_CART, items); renderCartUI(); }
   function getMeta() {
@@ -201,7 +231,7 @@
     document.getElementById('printCartBtn').addEventListener('click', () => {
       if (!getCart().length) return showToast('السلة فارغة — أضف بنداً للطباعة');
       renderPrintSheet();
-      document.body.classList.remove('printing-single');
+      document.body.classList.remove('printing-single', 'printing-visual');
       document.body.classList.add('printing-cart');
       setTimeout(() => {
         window.print();
@@ -279,7 +309,7 @@
     if (!listEl) return;
 
     if (!items.length) {
-      listEl.innerHTML = `<div class="cart-empty"><strong>سلة المقايسة فارغة حالياً</strong><p>افتح أي حاسبة واضغط «أضف إلى سلة المقايسة» لتجميع بنود مشروعك وطباعتها PDF.</p></div>`;
+      listEl.innerHTML = `<div class="cart-empty"><strong>سلة المقايسة فارغة حالياً</strong><p>افتح أي حاسبة واضغط «إضافة للمقايسة» لتجميع بنود مشروعك وطباعتها PDF.</p></div>`;
     } else {
       listEl.innerHTML = items.map(it => `
         <div class="cart-item">
@@ -308,7 +338,36 @@
     document.getElementById('boqGrandText').textContent = `${fmtNum(grand)} ${prof.currency}`;
   }
 
+  function initDropdowns() {
+    const ddWrap = document.getElementById('headerCalcDropdown');
+    const ddBtn = document.getElementById('headerCalcDropdownBtn');
+    if (ddWrap && ddBtn) {
+      ddBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = ddWrap.classList.toggle('open');
+        ddBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.addEventListener('click', (e) => {
+        if (!ddWrap.contains(e.target)) {
+          ddWrap.classList.remove('open');
+          ddBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ddWrap.classList.remove('open');
+          ddBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  }
+
   function initCommon() {
+    applyTheme(getTheme());
+
+    const themeBtn = document.getElementById('themeToggleBtn');
+    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
     // Menu toggle
     const menuBtn = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
@@ -318,6 +377,8 @@
         menuBtn.setAttribute('aria-expanded', String(open));
       });
     }
+
+    initDropdowns();
 
     // FAQ accordion
     document.querySelectorAll('.faq-question').forEach(btn => {
@@ -339,6 +400,9 @@
   }
 
   window.CCP_CART = {
+    getTheme,
+    applyTheme,
+    toggleTheme,
     getProfileId,
     setProfileId,
     getActiveProfile,

@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>سياسة الخصوصية — حاسبات البناء والتشطيب (حاسبة المقاول)</title>
-  <meta name="description" content="سياسة الخصوصية وإخلاء المسؤولية لموقع حاسبات البناء والتشطيب (حاسبة المقاول): يعمل 100% داخل متصفحك مع حفظ محلي فقط.">
+  <meta name="description" content="سياسة الخصوصية وإخلاء المسؤولية لموقع حاسبات البناء والتشطيب (حاسبة المقاول): معالجة محلية 100% للبيانات والكاميرا والصور بدون رفع لأي خادم.">
   <meta name="author" content="محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية">
   <meta name="theme-color" content="#0f1f33">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://abuelkher3344-del.github.io/construction-calculator-pro/privacy.html">
+  <script>(function(){try{var t=localStorage.getItem('ccp_theme_v1');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512x512.png">
@@ -19,12 +20,12 @@
   <meta property="og:locale" content="ar_AR">
   <meta property="og:site_name" content="حاسبات البناء والتشطيب (حاسبة المقاول)">
   <meta property="og:title" content="سياسة الخصوصية — حاسبات البناء والتشطيب (حاسبة المقاول)">
-  <meta property="og:description" content="سياسة الخصوصية وإخلاء المسؤولية لموقع حاسبات البناء والتشطيب (حاسبة المقاول): يعمل 100% داخل متصفحك مع حفظ محلي فقط.">
+  <meta property="og:description" content="سياسة الخصوصية وإخلاء المسؤولية لموقع حاسبات البناء والتشطيب (حاسبة المقاول): معالجة محلية 100% للبيانات والكاميرا والصور بدون رفع لأي خادم.">
   <meta property="og:url" content="https://abuelkher3344-del.github.io/construction-calculator-pro/privacy.html">
   <meta property="og:image" content="https://abuelkher3344-del.github.io/construction-calculator-pro/assets/og-feature-1200x630.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="سياسة الخصوصية — حاسبات البناء والتشطيب (حاسبة المقاول)">
-  <meta name="twitter:description" content="سياسة الخصوصية وإخلاء المسؤولية لموقع حاسبات البناء والتشطيب (حاسبة المقاول): يعمل 100% داخل متصفحك مع حفظ محلي فقط.">
+  <meta name="twitter:description" content="سياسة الخصوصية وإخلاء المسؤولية لموقع حاسبات البناء والتشطيب (حاسبة المقاول): معالجة محلية 100% للبيانات والكاميرا والصور بدون رفع لأي خادم.">
   <meta name="twitter:image" content="https://abuelkher3344-del.github.io/construction-calculator-pro/assets/og-feature-1200x630.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="visual-inspector/visual-inspector.css">
   <link rel="stylesheet" href="css/print.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"سياسة الخصوصية — حاسبات البناء والتشطيب (حاسبة المقاول)","url":"https://abuelkher3344-del.github.io/construction-calculator-pro/privacy.html","inLanguage":"ar"}</script>
 </head>
@@ -44,23 +46,39 @@
       <img class="brand-icon" src="assets/icon.svg" alt="شعار حاسبة المقاول" width="42" height="42">
       <div class="brand-text">
         <span class="brand-title">حاسبات البناء والتشطيب (حاسبة المقاول)</span>
-        <span class="brand-sub">16 حاسبة هندسية • مصر / السعودية / عام • طباعة PDF</span>
+        <span class="brand-sub">16 حاسبة مستقلة • كاميرا وتقييم • مصر/السعودية/عام</span>
       </div>
     </a>
 
     <nav aria-label="التنقل الرئيسي">
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html#catalog" class="">الحاسبات (16)</a></li>
+        <li>
+  <div class="nav-dropdown" id="headerCalcDropdown">
+    <button type="button" class="nav-dropdown-btn" id="headerCalcDropdownBtn" aria-expanded="false" aria-haspopup="true">
+      ☰ جميع الحاسبات (16) ▾
+    </button>
+    <div class="nav-dropdown-panel" role="menu" aria-label="القائمة الشاملة للحاسبات المستقلة">
+      <div class="nav-dd-grid"><div class="nav-dd-group"><h5>📐 المساحات والتحويلات والأبعاد</h5><ul><li><a href="calculators/land-area-converter.html" class=""><span>🗺️</span><span>1. مساحة الأرض وتحويل الوحدات</span></a></li><li><a href="calculators/apartment-room-hall.html" class=""><span>📏</span><span>2. مساحة الشقة والغرفة والصالة</span></a></li></ul></div><div class="nav-dd-group"><h5>🏗️ الحفر والخرسانة والهيكل العظم</h5><ul><li><a href="calculators/excavation-concrete.html" class=""><span>🚜</span><span>3. الحفر والردم والخرسانة العادية والمسلحة</span></a></li><li><a href="calculators/steel-cement-aggregates.html" class=""><span>🔩</span><span>4. حديد التسليح والأسمنت والرمل والسن</span></a></li><li><a href="calculators/blocks-bricks.html" class=""><span>🧱</span><span>5. البلوك والطوب والمونة</span></a></li><li><a href="calculators/comprehensive-building-cost.html" class=""><span>🏛️</span><span>16. تكلفة بناء شاملة (مواد ومصنعية)</span></a></li></ul></div><div class="nav-dd-group"><h5>🎨 التشطيبات الداخلية والخارجية</h5><ul><li><a href="calculators/plastering-mahara.html" class=""><span>🪣</span><span>6. المحارة / اللياسة الداخلية والخارجية</span></a></li><li><a href="calculators/ceramics-porcelain.html" class=""><span>💠</span><span>7. السيراميك والبورسلان</span></a></li><li><a href="calculators/marble-granite-stairs.html" class=""><span>🪨</span><span>8. الرخام والجرانيت والدرج والمطابخ</span></a></li><li><a href="calculators/painting-gypsum.html" class=""><span>🎨</span><span>9. الدهانات والمعجون والجبس بورد</span></a></li><li><a href="calculators/exterior-facades.html" class=""><span>🏢</span><span>12. الواجهات الخارجية والسقالات</span></a></li></ul></div><div class="nav-dd-group"><h5>⚡ الكهرباء والسباكة والتكييف والعزل والمصاعد</h5><ul><li><a href="calculators/electrical-foundation-consumption.html" class=""><span>⚡</span><span>10. تأسيس الكهرباء والاستهلاك الشهري</span></a></li><li><a href="calculators/plumbing-drainage.html" class=""><span>🚿</span><span>11. السباكة والصرف والخزانات</span></a></li><li><a href="calculators/elevators-cost-maintenance.html" class=""><span>🛗</span><span>13. المصاعد والتكلفة والصيانة</span></a></li><li><a href="calculators/lighting-hvac-btu.html" class=""><span>💡</span><span>14. الإضاءات والسبوتات والتكييف (BTU)</span></a></li><li><a href="calculators/waterproofing-thermal-insulation.html" class=""><span>🛡️</span><span>15. العزل المائي والحراري والخزانات</span></a></li></ul></div></div>
+    </div>
+  </div></li>
+        <li><a href="index.html#catalog" class="">الدليل</a></li>
         <li><a href="index.html#sites">مواقعنا</a></li>
-        <li><a href="index.html#apps">تطبيقاتنا</a></li>
-        <li><a href="index.html#faq">الأسئلة الشائعة</a></li>
         <li><a href="privacy.html" class="active">الخصوصية</a></li>
       </ul>
     </nav>
 
     <div class="header-actions">
+      <button type="button" class="header-visual-btn" data-open-visual="camera"  aria-label="فتح الكاميرا للتصوير المباشر" title="فتح الكاميرا للتصوير المباشر">
+        📷 <span>الكاميرا</span>
+      </button>
+      <button type="button" class="header-visual-btn" data-open-visual="upload"  aria-label="رفع صورة أو فيديو" title="رفع صورة أو فيديو">
+        🖼️ <span>صورة</span>
+      </button>
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="تبديل الوضع الليلي والنهاري">
+        🌙 <span>ليلي</span>
+      </button>
       <button type="button" class="cart-toggle-btn" data-open-cart aria-label="فتح سلة المقايسة">
-        <span>سلة المقايسة</span>
+        <span>السلة</span>
         <span class="cart-badge" id="headerCartCount">0</span>
       </button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
@@ -77,21 +95,23 @@
 <main id="mainContent" class="container">
   <article class="prose-card">
     <h1 style="margin-top:0; color:var(--navy);">سياسة الخصوصية وإخلاء المسؤولية</h1>
-    <p>تاريخ آخر تحديث: 2026-12-20</p>
+    <p>تاريخ آخر تحديث: 2026-12-20 — الإصدار 2.0.0</p>
 
     <h2>1. خصوصية البيانات والحفظ المحلي</h2>
     <p>يعمل موقع <strong>حاسبات البناء والتشطيب (حاسبة المقاول)</strong> بالكامل داخل متصفحك (Client-Side 100%) بدون خادم خلفي أو قواعد بيانات. لا نجمع أو نرسل أي مدخلات أو مقاسات أو أسماء مشاريع أو أسعار أو بنود سلة مقايسة إلى أي جهة خارجية.</p>
-    <p>تُحفظ تفضيلاتك (مثل المنطقة المختارة، الأسعار اليدوية المعدّلة، وسلة المقايسة) داخل ذاكرة متصفحك المحلية (<code>LocalStorage</code>) فقط لتحسين تجربتك، ويمكنك حذفها في أي وقت من داخل الموقع أو من إعدادات المتصفح.</p>
+    <p>تُحفظ تفضيلاتك (مثل المنطقة المختارة، الوضع الليلي/النهاري، الأسعار المعدّلة، وسلة المقايسة) داخل ذاكرة متصفحك المحلية (<code>LocalStorage</code>) فقط، ويمكنك حذفها في أي وقت.</p>
 
-    <h2>2. إعلانات Google AdSense والروابط الخارجية</h2>
-    <p>قد يعرض الموقع مساحات إعلانية نظيفة عبر <strong>Google AdSense</strong> (المعرّف: <code>pub-3333548941743323</code>) خارج مناطق الطباعة PDF. تستخدم جوجل وشركاؤها ملفات تعريف الارتباط لعرض إعلانات ملاءمة وفقاً لسياسة خصوصية Google.</p>
-    <p>يحتوي الموقع على روابط لمواقع شقيقة وتطبيقات تابعة لنفس المطوّر (مثل موقع أبو الخير للتقنية وموقع نقل العفش وصانع العقود والنماذج الرسمية)، ولكل منها سياسة خصوصية مستقلة.</p>
+    <h2>2. صلاحيات الكاميرا والصور والفيديو (وحدة المعاينة البصرية)</h2>
+    <p>تُستخدم صلاحية الكاميرا أو اختيار الصور والفيديو حصرياً داخل جهازك لالتقاط أو استعراض اللقطات ومعايرة القياس البصري محلياً عبر HTML5 Canvas. <strong>لا يتم رفع أو تخزين أي صورة أو فيديو على أي خادم خارجي مطلقاً.</strong></p>
 
-    <h2>3. إخلاء المسؤولية الهندسي والمالي</h2>
-    <p>جميع الحاسبات والكميات والأسعار والنتائج في هذا الموقع هي <strong>أرقام تقديرية واسترشادية فقط</strong> لأغراض التخطيط المبدئي، ولا تُعد عرض سعر ملزماً ولا تغني عن المخططات الهندسية المعتمدة أو فحوصات التربة أو الإشراف الهندسي أو التراخيص الصادرة عن الجهات المختصة.</p>
+    <h2>3. إعلانات Google AdSense والروابط الخارجية</h2>
+    <p>قد يعرض الموقع مساحات إعلانية نظيفة عبر <strong>Google AdSense</strong> (المعرّف: <code>pub-3333548941743323</code>) خارج مناطق الطباعة PDF. يحتوي الموقع أيضاً على روابط لمواقع شقيقة وتطبيقات تابعة لنفس المطوّر ولكل منها سياسة خصوصية مستقلة.</p>
 
-    <h2>4. التواصل</h2>
-    <p>للاستفسارات أو الملاحظات أو الاقتراحات: <a href="mailto:abuelkher3344@gmail.com">abuelkher3344@gmail.com</a></p>
+    <h2>4. إخلاء المسؤولية الهندسي والمالي</h2>
+    <p>جميع الحاسبات والكميات والأسعار والتقييمات البصرية هي <strong>أرقام تقديرية واسترشادية أولية فقط</strong> لأغراض التخطيط المبدئي، ولا تُعد عرض سعر ملزماً ولا تغني عن المخططات الهندسية المعتمدة أو فحوصات التربة أو التراخيص الرسمية.</p>
+
+    <h2>5. التواصل</h2>
+    <p>للاستفسارات أو الملاحظات: <a href="mailto:abuelkher3344@gmail.com">abuelkher3344@gmail.com</a></p>
   </article>
 </main>
 
@@ -103,17 +123,17 @@
           <img src="assets/icon.svg" alt="شعار حاسبة المقاول" width="42" height="42">
           <div>
             <strong>حاسبات البناء والتشطيب (حاسبة المقاول)</strong>
-            <span>16 حاسبة هندسية • يعمل 100% داخل متصفحك</span>
+            <span>16 حاسبة هندسية مستقلة • الإصدار 2.0.0</span>
           </div>
         </div>
         <p class="footer-about">
-          منصة عربية شاملة لحساب المساحات والكميات وتقدير تكاليف البناء والتشطيب والمقايسات المبدئية، مع تبديل سريع للعملة واللهجة (مصر: ريف/محافظات/بندر/قاهرة، السعودية، عام)، ومقارنة 3 سيناريوهات، وحفظ محلي وسلة مقايسة قابلة للطباعة PDF ومشاركة واتساب.
+          منصة عربية شاملة تضم 16 حاسبة مستقلة تماماً لحساب المساحات والكميات وتقدير تكاليف البناء والتشطيب والمقايسات، مع وحدة معاينة بصرية (كاميرا / صور / فيديو)، وضع ليلي ونهاري، تبديل المناطق والعملات، وسلة مقايسة PDF وواتساب.
         </p>
       </div>
 
       <div class="footer-col">
         <h4>أقسام الحاسبات</h4>
-        <ul class="footer-links"><li><a href="index.html#cat-areas">📐 المساحات والضرب والتحويلات</a></li><li><a href="index.html#cat-structural">🏗️ العظم والمراحل الإنشائية</a></li><li><a href="index.html#cat-finishing">🎨 التشطيب الداخلي</a></li><li><a href="index.html#cat-systems">⚡ الأنظمة والواجهات والمصاعد</a></li></ul>
+        <ul class="footer-links"><li><a href="index.html#cat-areas">📐 المساحات والتحويلات والأبعاد</a></li><li><a href="index.html#cat-structural">🏗️ الحفر والخرسانة والهيكل العظم</a></li><li><a href="index.html#cat-finishing">🎨 التشطيبات الداخلية والخارجية</a></li><li><a href="index.html#cat-systems">⚡ الكهرباء والسباكة والتكييف والعزل والمصاعد</a></li></ul>
       </div>
 
       <div class="footer-col">
@@ -138,12 +158,13 @@
 
     <div class="footer-bottom">
       <div class="footer-signature">محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية</div>
-      <div>© 2026 جميع الحقوق محفوظة — جميع الأرقام تقديرية واسترشادية فقط ولا تغني عن المخططات الهندسية والتراخيص.</div>
+      <div>© 2026 جميع الحقوق محفوظة — جميع الأرقام والتقييمات البصرية تقديرية واسترشادية فقط ولا تغني عن المخططات الهندسية والتراخيص.</div>
     </div>
   </div>
 </footer>
 <script src="js/profiles-data.js" defer></script>
 <script src="js/calculators-data.js" defer></script>
 <script src="js/boq-cart.js" defer></script>
+<script src="visual-inspector/visual-inspector.js" defer></script>
 </body>
 </html>
