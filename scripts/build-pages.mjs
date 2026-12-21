@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const { CATEGORIES, CALCULATORS_INDEX, SITE_CONFIG } = require(path.join(ROOT, 'js', 'calculators-data.js'));
 const { PROFILES, PROFILE_ORDER } = require(path.join(ROOT, 'js', 'profiles-data.js'));
 
-const TODAY = '2026-12-20';
+const TODAY = '2026-12-21';
 const BASE = SITE_CONFIG.baseUrl;
 
 // Load all 16 independent calculator modules from js/calculators/<id>.js
@@ -148,6 +148,10 @@ function renderFooter(prefix) {
           ${sisterLinks}
           <li><a href="${prefix}index.html#apps">تطبيقاتنا الجاهزة للتحميل</a></li>
           <li><a href="${prefix}privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="https://abuelkher3344-del.github.io/privacy-policy.html" target="_blank" rel="noopener noreferrer">سياسة المنظومة وAdSense</a></li>
+          <li><a href="https://abuelkher3344-del.github.io/terms.html" target="_blank" rel="noopener noreferrer">الشروط والأحكام</a></li>
+          <li><a href="https://abuelkher3344-del.github.io/about.html" target="_blank" rel="noopener noreferrer">من نحن</a></li>
+          <li><a href="https://abuelkher3344-del.github.io/contact.html" target="_blank" rel="noopener noreferrer">اتصل بنا</a></li>
           <li><a href="${prefix}sitemap.xml">خريطة الموقع (Sitemap)</a></li>
         </ul>
       </div>
@@ -171,13 +175,19 @@ function renderFooter(prefix) {
 }
 
 function renderAdSlot(pos, label) {
+  const slotMap = {
+    'home-top': 'header',
+    'calc-top': 'header',
+    'home-mid': 'inContent',
+    'calc-mid': 'inContent',
+    'home-bottom': 'beforeFooter',
+    'calc-bottom': 'beforeFooter'
+  };
+  const slotKey = slotMap[pos] || 'header';
   return `
-<aside class="ad-slot no-print" aria-label="مساحة إعلانية" data-ad-position="${pos}">
-  <span class="ad-slot-label">إعلان | ADVERTISEMENT</span>
-  <div class="ad-slot-box">
-    <!-- جاهز لإضافة كود وحدة Google AdSense عند التفعيل (${SITE_CONFIG.adsensePub}) -->
-    <span>${esc(label)} — خارج منطقة الطباعة PDF</span>
-  </div>
+<aside class="akt-ad-slot no-print" aria-label="مساحة إعلانية" data-ad-site="construction" data-ad-slot="${slotKey}" data-ad-position="${pos}" data-ads-active="false">
+  <span class="akt-ad-slot-label">إعلان | ADVERTISEMENT</span>
+  <div class="akt-ad-slot-inner" aria-label="${esc(label)}"></div>
 </aside>`;
 }
 
@@ -528,6 +538,7 @@ ${renderFooter('')}
 <script src="js/boq-cart.js" defer></script>
 <script src="visual-inspector/visual-inspector.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/ads-config.js" defer></script>
 </body>
 </html>`;
 
@@ -792,6 +803,7 @@ ${renderFooter('../')}
 <script src="../js/boq-cart.js" defer></script>
 <script src="../visual-inspector/visual-inspector.js" defer></script>
 <script src="../js/calculator-page.js" defer></script>
+<script src="../js/ads-config.js" defer></script>
 </body>
 </html>`;
 
@@ -829,8 +841,9 @@ ${renderHeader('', 'privacy')}
     <h2>2. صلاحيات الكاميرا والصور والفيديو (وحدة المعاينة البصرية)</h2>
     <p>تُستخدم صلاحية الكاميرا أو اختيار الصور والفيديو حصرياً داخل جهازك لالتقاط أو استعراض اللقطات ومعايرة القياس البصري محلياً عبر HTML5 Canvas. <strong>لا يتم رفع أو تخزين أي صورة أو فيديو على أي خادم خارجي مطلقاً.</strong></p>
 
-    <h2>3. إعلانات Google AdSense والروابط الخارجية</h2>
-    <p>قد يعرض الموقع مساحات إعلانية نظيفة عبر <strong>Google AdSense</strong> (المعرّف: <code>${SITE_CONFIG.adsensePub}</code>) خارج مناطق الطباعة PDF. يحتوي الموقع أيضاً على روابط لمواقع شقيقة وتطبيقات تابعة لنفس المطوّر ولكل منها سياسة خصوصية مستقلة.</p>
+    <h2>3. ملفات تعريف الارتباط وإعلانات Google AdSense وطرق التحكم بها</h2>
+    <p>نستخدم التخزين المحلي (<code>LocalStorage</code>) لحفظ تفضيلاتك (العملة، الوضع الليلي/النهاري، وسلة المقايسة). وقد تعرض نسخ الويب العامة مساحات إعلانية منظمة عبر <strong>Google AdSense</strong> عند تفعيلها (خارج مناطق الطباعة PDF وخارج وضع التطبيق المستقل). قد تستخدم Google وموردوها ملفات تعريف الارتباط (Cookies) لعرض إعلانات ملائمة لزيارتك، ويمكنك إدارتها أو إيقاف الإعلانات المخصصة عبر <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">إعدادات إعلانات Google</a> أو إعدادات متصفحك.</p>
+    <p>تصفّح أيضاً: <a href="https://abuelkher3344-del.github.io/privacy-policy.html" target="_blank" rel="noopener noreferrer">سياسة الخصوصية الموحدة</a> • <a href="https://abuelkher3344-del.github.io/terms.html" target="_blank" rel="noopener noreferrer">الشروط والأحكام</a> • <a href="https://abuelkher3344-del.github.io/about.html" target="_blank" rel="noopener noreferrer">من نحن</a> • <a href="https://abuelkher3344-del.github.io/contact.html" target="_blank" rel="noopener noreferrer">اتصل بنا</a>.</p>
 
     <h2>4. إخلاء المسؤولية الهندسي والمالي</h2>
     <p>جميع الحاسبات والكميات والأسعار والتقييمات البصرية هي <strong>أرقام تقديرية واسترشادية أولية فقط</strong> لأغراض التخطيط المبدئي، ولا تُعد عرض سعر ملزماً ولا تغني عن المخططات الهندسية المعتمدة أو فحوصات التربة أو التراخيص الرسمية.</p>
@@ -844,6 +857,7 @@ ${renderFooter('')}
 <script src="js/calculators-data.js" defer></script>
 <script src="js/boq-cart.js" defer></script>
 <script src="visual-inspector/visual-inspector.js" defer></script>
+<script src="js/ads-config.js" defer></script>
 </body>
 </html>`;
 
@@ -861,7 +875,7 @@ function buildMetaFiles() {
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`, 'utf8');
-  fs.writeFileSync(path.join(ROOT, 'ads.txt'), `google.com, ${SITE_CONFIG.adsensePub}, DIRECT, f08c47fec0942fa0\n`, 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'ads.txt'), `# ملف التحقق من البائعين المعتمدين لإعلانات الويب (ads.txt) — منظومة أبو الخير للتقنية\n# بعد اعتماد حساب Google AdSense، أزل علامة (#) من السطر التالي واستبدل pub-XXXXXXXXXXXXXXXX بمعرّف الناشر الفعلي:\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n`, 'utf8');
   fs.writeFileSync(path.join(ROOT, '.nojekyll'), '', 'utf8');
 
   const manifest = {
