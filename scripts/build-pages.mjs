@@ -865,16 +865,21 @@ function buildMetaFiles() {
   fs.writeFileSync(path.join(ROOT, '.nojekyll'), '', 'utf8');
 
   const manifest = {
-    name: SITE_CONFIG.name,
-    short_name: SITE_CONFIG.shortName,
+    id: '/construction-calculator-app/',
+    name: 'حاسبات البناء والتشطيب — Construction Calculator Pro',
+    short_name: 'حاسبات البناء Pro',
+    description: 'التطبيق المستقل لحاسبات البناء والتشطيب: 16 حاسبة هندسية مستقلة، تفصيل تكاليف 1–4 أدوار، استوديو 3D، كاميرا وأبعاد، وأدوات المقاول أوفلاين.',
     lang: 'ar',
     dir: 'rtl',
-    start_url: './index.html',
+    start_url: '/construction-calculator-app/',
+    scope: '/construction-calculator-app/',
     display: 'standalone',
     background_color: '#0f1f33',
     theme_color: '#0f1f33',
     icons: [
-      { src: 'assets/icon-512x512.png', sizes: '512x512', type: 'image/png' },
+      { src: 'https://abuelkher3344-del.github.io/construction-calculator-app/assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: 'https://abuelkher3344-del.github.io/construction-calculator-app/assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: 'https://abuelkher3344-del.github.io/construction-calculator-app/assets/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       { src: 'assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }
     ]
   };
