@@ -100,6 +100,9 @@ function renderHeader(prefix, activePage, activeCalcId = '') {
       <button type="button" class="header-visual-btn" data-open-visual="upload" ${visualModeAttr} aria-label="رفع صورة أو فيديو" title="رفع صورة أو فيديو">
         🖼️ <span>صورة</span>
       </button>
+      <a class="header-install-btn" href="https://abuelkher3344-del.github.io/construction-calculator-app/?install=1" aria-label="تثبيت تطبيق حاسبات البناء المستقل" title="تثبيت التطبيق المستقل (16 حاسبة + 3D + كاميرا + أدوات مقاول)">
+        📲 <span>تثبيت التطبيق</span>
+      </a>
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="تبديل الوضع الليلي والنهاري">
         🌙 <span>ليلي</span>
       </button>
@@ -391,6 +394,11 @@ ${renderHeader('', 'home')}
         <div class="stat-card"><div class="stat-value">كاميرا / صور</div><div class="stat-label">معاينة بصرية وتأكيد يدوي</div></div>
         <div class="stat-card"><div class="stat-value">6 مناطق</div><div class="stat-label">مصر (4) • السعودية • عام</div></div>
         <div class="stat-card"><div class="stat-value">BOQ &amp; PDF</div><div class="stat-label">مواد/مصنعية • ليلي/نهاري</div></div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://abuelkher3344-del.github.io/construction-calculator-app/?install=1">📲 تثبيت التطبيق المستقل (16 حاسبة + 1–4 أدوار + استوديو 3D)</a>
+        <a class="btn btn-teal" href="https://abuelkher3344-del.github.io/construction-calculator-app/">🚀 فتح التطبيق مباشرة</a>
       </div>
     </div>
   </section>

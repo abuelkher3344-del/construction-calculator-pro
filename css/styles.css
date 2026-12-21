@@ -112,6 +112,17 @@ button, input, select, textarea { font-family: inherit; }
 .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.12); color: #fde68a; }
 
 .header-actions { display: flex; align-items: center; gap: 8px; }
+.header-install-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border: 1px solid rgba(254, 243, 199, 0.35);
+  color: #0f172a; padding: 7px 12px; border-radius: 10px;
+  font-weight: 800; font-size: 0.84rem; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+  transition: transform .15s ease, filter .15s ease;
+}
+.header-install-btn:hover { color: #0f172a; filter: brightness(1.06); transform: translateY(-1px); }
+@media (max-width: 680px) { .header-install-btn span { display: none; } }
 .cart-toggle-btn {
   display: inline-flex; align-items: center; gap: 7px;
   background: rgba(217,119,6,0.18); border: 1px solid rgba(251,191,36,0.48);

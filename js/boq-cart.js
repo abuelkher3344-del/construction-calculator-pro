@@ -397,6 +397,13 @@
     ensureDrawerMarkup();
     renderProfileBars();
     renderCartUI();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        const swPath = window.location.pathname.includes('/calculators/') ? '../sw.js' : './sw.js';
+        navigator.serviceWorker.register(swPath).catch(() => {});
+      });
+    }
   }
 
   window.CCP_CART = {
